@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: `GET /payments/reports/refunds` was registered after `GET /payments/{payment_id}/refunds`, so the path segment `reports` was parsed as a payment id and the report answered 422.
+
 - fix(#779): aging-receivable buckets count days from the clinic's day, not the server's UTC day.
 
 - fix(#723): the paginated list query now ends its `order_by` on the primary key. Rows that tied on the sort column (same date, name or timestamp) were cut from different orderings on each page, so some appeared twice and others on no page.

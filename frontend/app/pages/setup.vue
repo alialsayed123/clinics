@@ -8,6 +8,7 @@ import {
   guessBrowserCountry
 } from '~/utils/countries'
 import { isValidSpanishTaxId } from '~/utils/spanishTaxId'
+import { brandAttribution } from '~/config/brand'
 
 definePageMeta({
   layout: 'guest'
@@ -25,7 +26,8 @@ interface CountryPreset {
   suggested_modules: string[]
 }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const attribution = computed(() => brandAttribution(locale.value))
 const api = useApi()
 const auth = useAuth()
 const toast = useToast()
@@ -237,12 +239,10 @@ async function onSubmit() {
   <div class="w-full max-w-[480px] p-4 sm:p-6">
     <div class="flex items-start justify-between gap-3 mb-6">
       <div class="flex items-center gap-3">
-        <img
-          src="/logo-icon.svg"
-          alt="DentalPin"
-          width="44"
-          height="44"
-        >
+        <BrandMark
+          :size="44"
+          decorative
+        />
         <div>
           <h1 class="text-h2 text-default">
             {{ t('setup.title') }}
@@ -607,7 +607,7 @@ async function onSubmit() {
           <UButton
             type="submit"
             color="primary"
-            variant="soft"
+            variant="solid"
             block
             :loading="isLoading"
             :disabled="isLoading"
@@ -618,8 +618,8 @@ async function onSubmit() {
       </form>
     </UCard>
 
-    <p class="text-center text-caption text-subtle mt-6">
-      &copy; {{ new Date().getFullYear() }} DentalPin
+    <p class="text-center text-caption text-subtle mt-6 text-pretty">
+      {{ attribution }}
     </p>
   </div>
 </template>

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- SMTP and email connection tests, and the push notification fallback title, use the temporary product identity instead of the upstream product name.
+
 - fix(#683): a patient's per-type opt-out now holds under `force_send`.
   The gateway checked it only inside the non-forced branch, and the
   appointment-reminder cron, the manual reminder and the staff budget and

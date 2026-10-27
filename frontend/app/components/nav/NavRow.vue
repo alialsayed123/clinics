@@ -11,18 +11,32 @@ defineProps<{
   active: boolean
   padded?: 'compact' | 'roomy'
   hideLabel?: boolean
+  /** Light text on the navy shell. Default keeps the light-surface row. */
+  tone?: 'default' | 'inverse'
 }>()
 </script>
 
 <template>
   <NuxtLink
     :to="to"
-    class="group flex items-center gap-3 px-3 rounded-token-md text-ui transition-colors"
+    class="group flex items-center gap-3 px-3 rounded-token-md text-ui transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
     :class="[
-      padded === 'roomy' ? 'py-3' : 'py-2',
-      active
+      padded === 'roomy' ? 'py-3 min-h-11' : 'py-2',
+      tone === 'inverse'
+        ? 'focus-visible:outline-[var(--color-nav-text)]'
+        : 'focus-visible:outline-[var(--color-primary)]',
+      active && tone === 'inverse'
+        ? 'bg-[var(--color-nav-active)] text-[var(--color-nav-active-text)]'
+        : '',
+      !active && tone === 'inverse'
+        ? 'text-[var(--color-nav-muted)] hover:bg-white/10 hover:text-[var(--color-nav-text)]'
+        : '',
+      active && tone !== 'inverse'
         ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary-soft-text)]'
-        : 'text-muted hover:bg-surface hover:text-default'
+        : '',
+      !active && tone !== 'inverse'
+        ? 'text-muted hover:bg-surface hover:text-default'
+        : ''
     ]"
   >
     <UIcon

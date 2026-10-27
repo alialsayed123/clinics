@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { fr, es, en, pt, pt_br, de, hu, pl, it, ar } from '@nuxt/ui/locale'
 
+import { brand } from '~/config/brand'
+
 const { t, locale } = useI18n()
 
 // @nuxt/ui does not ship Tamil or Telugu locales yet; fall back to English for
@@ -12,22 +14,21 @@ const nuxtUILocale = computed(() => nuxtUILocales[locale.value] || en)
 const htmlDir = computed(() => nuxtUILocale.value.dir ?? 'ltr')
 
 useHead(() => ({
+  title: t('app.name'),
   meta: [
-    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+    { name: 'description', content: t('app.tagline') },
+    { property: 'og:title', content: t('app.name') },
+    { property: 'og:description', content: t('app.tagline') }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', type: 'image/svg+xml', href: brand.faviconSrc }
   ],
   htmlAttrs: {
     lang: locale.value,
     dir: htmlDir.value
   }
 }))
-
-useSeoMeta({
-  title: 'DentalPin',
-  description: t('app.tagline')
-})
 </script>
 
 <template>

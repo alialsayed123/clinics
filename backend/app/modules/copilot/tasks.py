@@ -33,6 +33,7 @@ from app.core.agents.service import AgentService
 from app.core.agents.tools.registry import tool_registry
 from app.core.auth.models import ClinicMembership, User
 from app.core.auth.rbac import granted_permissions_for
+from app.core.branding import PRODUCT_NAME_AR
 from app.core.email.service import EmailService
 from app.core.events import event_bus
 from app.core.events.types import EventType
@@ -74,7 +75,7 @@ async def _clinic_locale(db: AsyncSession, clinic_id: UUID) -> str:
 
 async def _clinic_name(db: AsyncSession, clinic_id: UUID) -> str:
     name = await db.scalar(text("SELECT name FROM clinics WHERE id = :id"), {"id": clinic_id})
-    return name or "DentalPin"
+    return name or PRODUCT_NAME_AR
 
 
 async def _clinic_tz(db: AsyncSession, clinic_id: UUID) -> ZoneInfo:

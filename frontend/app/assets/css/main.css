@@ -5,41 +5,71 @@
 @import "./typography.css";
 
 @theme static {
-  --font-sans: 'Inter Variable', 'Inter', 'Cairo Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  /* Cairo first: Arabic-first UI. Inter stays loaded as a Latin fallback. */
+  --font-sans: 'Cairo Variable', 'Cairo', 'Inter Variable', 'Inter', 'Noto Naskh Arabic', 'Noto Sans Arabic', -apple-system, system-ui, 'Segoe UI', Tahoma, Arial, sans-serif;
+
+  /* Primary ramp. 500 is the specified brand teal; 400 is the light step used on dark surfaces. */
+  --color-clinic-50: #F0FDFA;
+  --color-clinic-100: #CCFBF1;
+  --color-clinic-200: #99F6E4;
+  --color-clinic-300: #5EEAD4;
+  --color-clinic-400: #2DD4BF;
+  --color-clinic-500: #0F766E;
+  --color-clinic-600: #0C5F59;
+  --color-clinic-700: #0A4F4A;
+  --color-clinic-800: #083F3B;
+  --color-clinic-900: #06302D;
+  --color-clinic-950: #042F2E;
 }
 
 /* ============================================================================
-   DentalPin Design Tokens
+   Design tokens
    Source of truth: /docs/technical/design-system.md
+   Temporary identity: frontend/app/config/brand.ts
    ============================================================================ */
 
 :root {
-  /* Surfaces & text — light */
-  --color-canvas: #FBFAF8;
+  /* Surfaces & text — light, cool clinical neutrals */
+  --color-canvas: #F3F7F8;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F4F2EF;
-  --color-surface-sunken: #EFEDE9;
-  --color-border-subtle: rgba(15, 17, 22, 0.06);
-  --color-border: rgba(15, 17, 22, 0.10);
-  --color-border-strong: rgba(15, 17, 22, 0.16);
-  --color-text: rgba(15, 17, 22, 0.92);
-  --color-text-muted: #615D59;
-  --color-text-subtle: #94908A;
-  --color-text-disabled: #BAB6B0;
+  --color-surface-muted: #E6EEEF;
+  --color-surface-sunken: #DCE6E8;
+  --color-border-subtle: rgba(22, 50, 79, 0.08);
+  --color-border: rgba(22, 50, 79, 0.14);
+  --color-border-strong: rgba(22, 50, 79, 0.22);
+  --color-text: #16324F;
+  --color-text-muted: #3E5670;
+  --color-text-subtle: #4A6278;
+  --color-text-disabled: #8AA0B0;
 
-  /* Primary */
-  --color-primary: #0EA5E9;
-  --color-primary-hover: #0284C7;
-  --color-primary-soft: #E0F2FE;
-  --color-primary-soft-text: #0369A1;
+  /* Primary — #0F766E. White text on this fill is about 5.5:1. */
+  --color-primary: #0F766E;
+  --color-primary-hover: #0C5F59;
+  --color-primary-soft: #CCFBF1;
+  --color-primary-soft-text: #0F766E;
+
+  /* Navigation shell */
+  --color-nav: #16324F;
+  --color-nav-text: #F3F7F8;
+  --color-nav-muted: #C5D5E0;
+  --color-nav-active: #0F766E;
+  --color-nav-active-text: #F3F7F8;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
 
   /* Semantics — accent / soft bg / text */
   --color-success-accent: #0F9D58;
   --color-success-soft: #E6F6EC;
   --color-success-text: #15803D;
-  --color-info-accent: #0284C7;
-  --color-info-soft: #E0F2FE;
-  --color-info-text: #075985;
+  --color-info-accent: #1D4ED8;
+  --color-info-soft: #E8F0FE;
+  --color-info-text: #1E3A8A;
   --color-warning-accent: #D97706;
   --color-warning-soft: #FEF3E2;
   --color-warning-text: #9A3412;
@@ -68,38 +98,43 @@
 }
 
 .dark {
-  /* Surfaces & text — dark (warm, elevation by surface colour) */
-  --color-canvas: #161513;
-  --color-surface: #1E1C19;
-  --color-surface-muted: #252320;
-  --color-surface-sunken: #121110;
-  --color-border-subtle: rgba(255, 250, 240, 0.06);
-  --color-border: rgba(255, 250, 240, 0.10);
-  --color-border-strong: rgba(255, 250, 240, 0.18);
-  --color-text: rgba(255, 250, 240, 0.92);
-  --color-text-muted: #A39E97;
-  --color-text-subtle: #787570;
-  --color-text-disabled: #525049;
+  color-scheme: dark;
 
-  /* Primary — sky-400 for better punch on dark */
-  --color-primary: #38BDF8;
-  --color-primary-hover: #7DD3FC;
-  --color-primary-soft: rgba(56, 189, 248, 0.12);
-  --color-primary-soft-text: #7DD3FC;
+  /* Surfaces — cool navy, lighter as elevation increases */
+  --color-canvas: #0E1A24;
+  --color-surface: #15283A;
+  --color-surface-muted: #1C3348;
+  --color-surface-sunken: #0A141C;
+  --color-border-subtle: rgba(243, 247, 248, 0.08);
+  --color-border: rgba(243, 247, 248, 0.14);
+  --color-border-strong: rgba(243, 247, 248, 0.22);
+  --color-text: #F3F7F8;
+  --color-text-muted: #C5D5E0;
+  --color-text-subtle: #8AA4B8;
+  --color-text-disabled: #5C7388;
+
+  /* Primary — light teal so it reads on navy; large fills use the nav-active token */
+  --color-primary: #5EEAD4;
+  --color-primary-hover: #99F6E4;
+  --color-primary-soft: rgba(45, 212, 191, 0.14);
+  --color-primary-soft-text: #99F6E4;
 
   /* Semantics — dark */
   --color-success-accent: #34D399;
   --color-success-soft: rgba(52, 211, 153, 0.10);
   --color-success-text: #86EFAC;
-  --color-info-accent: #7DD3FC;
-  --color-info-soft: rgba(125, 211, 252, 0.10);
-  --color-info-text: #BAE6FD;
+  --color-info-accent: #93C5FD;
+  --color-info-soft: rgba(147, 197, 253, 0.12);
+  --color-info-text: #DBEAFE;
   --color-warning-accent: #F59E0B;
   --color-warning-soft: rgba(245, 158, 11, 0.12);
   --color-warning-text: #FCD34D;
   --color-danger-accent: #F87171;
   --color-danger-soft: rgba(248, 113, 113, 0.12);
   --color-danger-text: #FCA5A5;
+
+  /* Navigation stays navy; text tokens already set on :root and remain light. */
+  --color-nav: #0E2438;
 
   /* Shadows disabled in dark — elevation via surface colour */
   --shadow-xs: none;
@@ -115,7 +150,7 @@
 html {
   background-color: var(--color-canvas);
   color: var(--color-text);
-  font-feature-settings: "cv11", "ss01", "tnum";
+  color-scheme: light;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -248,12 +283,12 @@ body {
    ============================================================================ */
 
 :root {
-  --odontogram-outline: rgba(15, 17, 22, 0.55);
-  --odontogram-outline-light: rgba(15, 17, 22, 0.35);
+  --odontogram-outline: rgba(22, 50, 79, 0.55);
+  --odontogram-outline-light: rgba(22, 50, 79, 0.35);
   --odontogram-fill: var(--color-surface);
   --odontogram-fill-shade: var(--color-surface-sunken);
   --odontogram-root-fill: #FEFEFD;
-  --odontogram-detail: rgba(15, 17, 22, 0.20);
+  --odontogram-detail: rgba(22, 50, 79, 0.20);
   --odontogram-bg: var(--color-surface-muted);
   --odontogram-gum: #FDA4AF;
   --odontogram-selected: var(--color-primary);
@@ -263,7 +298,7 @@ body {
   --perio-grid-line-bold: #CBD5E1;
   --perio-pocket-band: #FEE7E7;
   --perio-pocket-band-opacity: 0.6;
-  --perio-gm-stroke: #0EA5E9;
+  --perio-gm-stroke: #0F766E;
   --perio-pd-stroke: #DC2626;
   --perio-implant-fill: #10B981;
   --perio-cell-hover: var(--color-surface-muted);
@@ -271,16 +306,16 @@ body {
   --perio-cell-toggle-border: var(--color-border-strong);
   --perio-cell-toggle-bg: var(--color-surface);
   --perio-vestibular-row: rgba(245, 158, 11, 0.06);
-  --perio-palatal-row: rgba(14, 165, 233, 0.06);
+  --perio-palatal-row: rgba(15, 118, 110, 0.08);
 }
 
 .dark {
-  --odontogram-outline: rgba(255, 250, 240, 0.55);
-  --odontogram-outline-light: rgba(255, 250, 240, 0.35);
+  --odontogram-outline: rgba(243, 247, 248, 0.55);
+  --odontogram-outline-light: rgba(243, 247, 248, 0.35);
   --odontogram-fill: var(--color-surface);
   --odontogram-fill-shade: var(--color-surface-sunken);
-  --odontogram-root-fill: #252320;
-  --odontogram-detail: rgba(255, 250, 240, 0.20);
+  --odontogram-root-fill: #1C3348;
+  --odontogram-detail: rgba(243, 247, 248, 0.20);
   --odontogram-bg: var(--color-surface-muted);
   --odontogram-gum: #BE6B78;
   --odontogram-selected: var(--color-primary);
@@ -290,7 +325,7 @@ body {
   --perio-grid-line-bold: rgba(255, 250, 240, 0.22);
   --perio-pocket-band: rgba(248, 113, 113, 0.18);
   --perio-pocket-band-opacity: 1;
-  --perio-gm-stroke: #38BDF8;
+  --perio-gm-stroke: #2DD4BF;
   --perio-pd-stroke: #F87171;
   --perio-implant-fill: #34D399;
   --perio-cell-hover: var(--color-surface-muted);
@@ -298,7 +333,15 @@ body {
   --perio-cell-toggle-border: rgba(255, 250, 240, 0.18);
   --perio-cell-toggle-bg: var(--color-surface-muted);
   --perio-vestibular-row: rgba(245, 158, 11, 0.10);
-  --perio-palatal-row: rgba(56, 189, 248, 0.10);
+  --perio-palatal-row: rgba(45, 212, 191, 0.12);
+}
+
+/* Tables follow writing direction. Utilities such as text-end still win. */
+@layer base {
+  th,
+  td {
+    text-align: start;
+  }
 }
 
 /* ============================================================================

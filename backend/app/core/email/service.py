@@ -12,6 +12,7 @@ from uuid import UUID
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.branding import PRODUCT_NAME_AR, product_attribution, product_name
 from app.core.email.providers.base import (
     EmailMessage,
     EmailProvider,
@@ -170,7 +171,7 @@ class EmailService:
                 use_tls=settings.use_tls,
                 use_ssl=settings.use_ssl,
                 default_from_email=settings.from_email or "",
-                default_from_name=settings.from_name or "DentalPin",
+                default_from_name=settings.from_name or PRODUCT_NAME_AR,
             )
 
         # Fallback to global
@@ -327,6 +328,15 @@ class EmailService:
 
         return await self.send(message, db=db, clinic_id=clinic_id)
 
+    @staticmethod
+    def _brand_context(locale: str) -> dict:
+        """Temporary product identity for every template. No public URL until one exists."""
+        return {
+            "product_name": product_name(locale),
+            "product_attribution": product_attribution(locale),
+            "product_url": None,
+        }
+
     def _render_template(
         self,
         template_key: str,
@@ -350,7 +360,9 @@ class EmailService:
         # If custom template provided, use it directly
         if custom_template:
             try:
-                return self._jinja_env.from_string(custom_template).render(context)
+                return self._jinja_env.from_string(custom_template).render(
+                    {**self._brand_context(locale), **context}
+                )
             except Exception as e:
                 logger.error(f"Failed to render custom template: {e}")
                 return None
@@ -378,7 +390,7 @@ class EmailService:
             try:
                 template = self._jinja_env.get_template(template_path)
                 # base.html reads ``locale`` for ``lang``/``dir``.
-                return template.render({"locale": locale, **context})
+                return template.render({"locale": locale, **self._brand_context(locale), **context})
             except Exception:
                 continue
 

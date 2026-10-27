@@ -1,7 +1,14 @@
 /* ============================================================================
-   DentalPin Typography Scale
+   Typography scale
    Source of truth: /docs/technical/design-system.md §3
+   Arabic headings drop the Latin negative tracking.
    ============================================================================ */
+
+html[dir="rtl"] .text-display,
+html[dir="rtl"] .text-h1,
+html[dir="rtl"] .text-h2 {
+  letter-spacing: 0;
+}
 
 @layer utilities {
   .text-display {

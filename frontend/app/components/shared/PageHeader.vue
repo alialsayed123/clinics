@@ -16,7 +16,7 @@ defineProps<Props>()
     -->
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
       <div class="min-w-0">
-        <h1 class="text-display text-default text-pretty">
+        <h1 class="text-h1 md:text-display text-[var(--color-nav)] dark:text-[var(--color-text)] text-pretty">
           {{ title }}
         </h1>
         <p

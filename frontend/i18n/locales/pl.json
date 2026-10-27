@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "DentalPin",
+    "name": "Dental Clinic",
     "tagline": "Zarządzanie gabinetem stomatologicznym"
   },
   "demo": {
@@ -79,7 +79,7 @@
     "next": "Dalej",
     "back": "Wstecz",
     "submit": "Utwórz mój gabinet",
-    "success": "Gotowe! Witamy w DentalPin",
+    "success": "Gotowe! Witamy w Dental Clinic",
     "firstNameRequired": "Podaj imię",
     "lastNameRequired": "Podaj nazwisko",
     "emailRequired": "Podaj adres e-mail",
@@ -995,7 +995,7 @@
       "afternoon": "Dzień dobry",
       "evening": "Dobry wieczór"
     },
-    "welcome": "Witamy w DentalPin",
+    "welcome": "Witamy w Dental Clinic",
     "welcomeMessage": "Zacznij od dodania pierwszego pacjenta.",
     "quickActions": {
       "newAppointment": "Nowa wizyta",
@@ -1296,14 +1296,14 @@
       "copy": "Kopiuj link",
       "copied": "Link skopiowany",
       "whatsapp": "Wyślij przez WhatsApp",
-      "shareText": "Cześć {name}, oto Twój dostęp do DentalPin. Otwórz link i wybierz hasło: {url}",
+      "shareText": "Cześć {name}, oto Twój dostęp do Dental Clinic. Otwórz link i wybierz hasło: {url}",
       "secretNote": "Traktuj go jak hasło: każdy, kto ma link, może zalogować się na to konto.",
       "passwordOptionalHelp": "Pozostaw puste, aby wygenerować link dostępu do wysłania przez WhatsApp lub e-mail.",
       "passwordOptionalPlaceholder": "Opcjonalne",
       "createAndLink": "Utwórz i wygeneruj link",
       "rowAction": "Link dostępu",
       "setPasswordTitle": "Wybierz swoje hasło",
-      "setPasswordSubtitle": "Otrzymałeś(-aś) zaproszenie do DentalPin. Utwórz hasło, aby się zalogować.",
+      "setPasswordSubtitle": "Otrzymałeś(-aś) zaproszenie do Dental Clinic. Utwórz hasło, aby się zalogować.",
       "setPasswordSubmit": "Zapisz i zaloguj",
       "invalidToken": "Ten link jest nieprawidłowy lub został już użyty. Poproś administratora gabinetu o nowy."
     }

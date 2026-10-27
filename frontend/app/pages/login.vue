@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { brandAttribution } from '~/config/brand'
+
 definePageMeta({
   layout: 'guest'
 })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const attribution = computed(() => brandAttribution(locale.value))
 const auth = useAuth()
 const toast = useToast()
 
@@ -102,25 +105,26 @@ watch(() => formState.password, () => {
 </script>
 
 <template>
-  <div class="w-full max-w-[400px] p-6">
-    <!-- Brand -->
-    <div class="text-center mb-6">
-      <img
-        src="/logo-icon.svg"
-        alt="DentalPin"
-        width="56"
-        height="56"
-        class="mx-auto mb-3"
-      >
-      <h1 class="text-h1 text-default">
-        DentalPin
-      </h1>
-      <p class="text-caption text-muted mt-1">
-        {{ t('app.tagline') }}
+  <div class="w-full max-w-5xl md:mx-4 md:my-6 grid md:grid-cols-2 md:rounded-token-xl md:overflow-hidden md:ring-1 md:ring-[var(--color-border)] md:shadow-token-md">
+    <section class="bg-[var(--color-nav)] text-[var(--color-nav-text)] px-6 py-8 sm:px-10 sm:py-12 flex flex-col gap-8 md:min-h-[32rem]">
+      <BrandMark
+        :size="48"
+        decorative
+      />
+      <div class="mt-auto">
+        <h1 class="text-h1 text-pretty">
+          {{ t('app.name') }}
+        </h1>
+        <p class="text-body text-[var(--color-nav-muted)] mt-2 text-pretty">
+          {{ t('app.tagline') }}
+        </p>
+      </div>
+      <p class="text-caption text-[var(--color-nav-muted)] text-pretty">
+        {{ attribution }}
       </p>
-    </div>
+    </section>
 
-    <UCard>
+    <section class="bg-surface px-6 py-8 sm:px-10 flex flex-col justify-center">
       <form
         class="space-y-4"
         @submit.prevent="onSubmit"
@@ -176,20 +180,17 @@ watch(() => formState.password, () => {
         <UButton
           type="submit"
           color="primary"
-          variant="soft"
+          variant="solid"
           block
+          size="lg"
           :loading="isLoading"
           :disabled="isLoading"
         >
           {{ t('auth.loginButton') }}
         </UButton>
       </form>
-    </UCard>
 
-    <DemoCredentialsHint />
-
-    <p class="text-center text-caption text-subtle mt-6">
-      &copy; {{ new Date().getFullYear() }} DentalPin
-    </p>
+      <DemoCredentialsHint />
+    </section>
   </div>
 </template>

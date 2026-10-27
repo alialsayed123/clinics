@@ -7,7 +7,7 @@
  * the /p/push/<token> page as its scope owner.
  */
 self.addEventListener('push', (event) => {
-  let title = 'DentalPin'
+  let title = 'عيادة الأسنان'
   let body = ''
   let url = '/'
   try {

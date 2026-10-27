@@ -1,10 +1,10 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'sky',
-      neutral: 'stone',
+      primary: 'clinic',
+      neutral: 'slate',
       success: 'green',
-      info: 'sky',
+      info: 'blue',
       warning: 'amber',
       error: 'red'
     },
@@ -31,7 +31,7 @@ export default defineAppConfig({
     },
     modal: {
       slots: {
-        overlay: 'bg-[rgba(15,17,22,0.40)] dark:bg-[rgba(0,0,0,0.55)]',
+        overlay: 'bg-[rgba(22,50,79,0.48)] dark:bg-[rgba(8,16,24,0.62)]',
         content: 'bg-[var(--color-surface)] ring-1 ring-[var(--color-border)] shadow-[var(--shadow-lg)] rounded-[var(--radius-xl)]'
       }
     },

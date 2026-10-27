@@ -22,6 +22,7 @@ from app.core.agents.orchestrator import ConfirmationRequired, ToolCallFinished,
 from app.core.agents.redaction import Redactor
 from app.core.agents.tools.registry import tool_registry
 from app.core.auth.permissions import permission_matches
+from app.core.branding import product_name
 from app.core.llm.base import ProviderMessage, Role, TextBlock, ToolResultBlock, ToolUseBlock
 from app.core.llm.factory import get_provider, get_provider_spec
 
@@ -30,7 +31,7 @@ from .serde import message_from_row
 from .service import ClinicBudgetGuard, ConversationService
 
 _BASE_PROMPT = (
-    "Eres el copiloto de DentalPin, asistente de una clínica dental. "
+    f"Eres el copiloto de {product_name('es')}, asistente de una clínica dental. "
     "Respondes en español, con concisión y precisión. Usa las herramientas "
     "disponibles para consultar y actuar sobre los datos de la clínica; no "
     "inventes información que no provenga de una herramienta. Para acciones "

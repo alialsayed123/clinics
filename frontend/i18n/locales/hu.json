@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "DentalPin",
+    "name": "Dental Clinic",
     "tagline": "Fogorvosi rendelő ügyvitele"
   },
   "demo": {
@@ -79,7 +79,7 @@
     "next": "Tovább",
     "back": "Vissza",
     "submit": "Rendelő létrehozása",
-    "success": "Kész! Üdvözöljük a DentalPinben",
+    "success": "Kész! Üdvözöljük a Dental Clinicben",
     "firstNameRequired": "Adja meg a keresztnevet",
     "lastNameRequired": "Adja meg a vezetéknevet",
     "emailRequired": "Adja meg az e-mail-címet",
@@ -995,7 +995,7 @@
       "afternoon": "Jó napot",
       "evening": "Jó estét"
     },
-    "welcome": "Üdvözöljük a DentalPinben",
+    "welcome": "Üdvözöljük a Dental Clinicben",
     "welcomeMessage": "Kezdje az első páciense felvételével.",
     "quickActions": {
       "newAppointment": "Új időpont",
@@ -1296,14 +1296,14 @@
       "copy": "Link másolása",
       "copied": "Link vágólapra másolva",
       "whatsapp": "Küldés WhatsAppon",
-      "shareText": "Szia {name}, itt a DentalPin-hozzáférésed. Nyisd meg és válassz jelszót: {url}",
+      "shareText": "Szia {name}, itt a Dental Clinic-hozzáférésed. Nyisd meg és válassz jelszót: {url}",
       "secretNote": "Kezelje jelszóként: bárki, akinél a link van, be tud jelentkezni ebbe a fiókba.",
       "passwordOptionalHelp": "Hagyja üresen, ha WhatsAppon vagy e-mailben küldhető hozzáférési linket szeretne.",
       "passwordOptionalPlaceholder": "Opcionális",
       "createAndLink": "Létrehozás és link generálása",
       "rowAction": "Hozzáférési link",
       "setPasswordTitle": "Válasszon jelszót",
-      "setPasswordSubtitle": "Meghívást kapott a DentalPinbe. A bejelentkezéshez hozza létre a jelszavát.",
+      "setPasswordSubtitle": "Meghívást kapott a Dental Clinicbe. A bejelentkezéshez hozza létre a jelszavát.",
       "setPasswordSubmit": "Mentés és bejelentkezés",
       "invalidToken": "Ez a link érvénytelen vagy már felhasználták. Kérjen újat a rendelő adminisztrátorától."
     }

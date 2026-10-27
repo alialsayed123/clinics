@@ -17,6 +17,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
+from app.core.branding import PRODUCT_NAME_AR
 from app.core.auth.router import limiter
 from app.core.auth.router import router as auth_router
 from app.core.auth.router_roles import router as roles_router
@@ -131,7 +132,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 app = FastAPI(
-    title="DentalPin API",
+    title=f"{PRODUCT_NAME_AR} API",
     description="Open source dental clinic management software",
     version="2.0.0",
     lifespan=lifespan,
@@ -326,7 +327,7 @@ async def readiness_check(
 async def api_root() -> dict:
     """API root endpoint."""
     return {
-        "message": "DentalPin API",
+        "message": f"{PRODUCT_NAME_AR} API",
         "version": "2.0.0",
         "docs": "/docs" if settings.ENVIRONMENT == "development" else None,
     }

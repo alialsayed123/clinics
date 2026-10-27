@@ -17,12 +17,12 @@ These are ordered. When two principles conflict, the higher one wins.
 
 1. **Clinical signal is sacred — but calm.** Alerts, statuses and patient-critical data are always identifiable, with WCAG AA contrast or better. They render in a **pastel pattern** (soft tinted background + bold semantic text + saturated icon and accent rail), not as walls of saturated colour. The signal is preserved through the icon, the rail and the text colour; the fill is calm.
 2. **Calm by subtraction.** Remove a border, a shadow or a saturated background before adding one. The interface should disappear so clinical content can breathe.
-3. **One saturated chrome colour.** Primary blue. All semantic colours (success, info, warning, danger) render in *soft* variants by default. Saturated `accent` colour is reserved for icons, 2–3 px rails, 1 px borders and destructive action buttons — never for large fills.
+3. **One saturated chrome colour.** Primary teal `#0F766E`. The shell uses navy `#16324F`. Semantic colours (success, info, warning, danger) render in *soft* variants by default. Saturated `accent` colour is reserved for icons, 2–3 px rails, 1 px borders and destructive action buttons — never for large fills.
 4. **Adjustable density.** Comfortable for forms and reading; compact for dense clinical surfaces (odontogram, calendar, treatment lists). User-controlled, persisted.
 5. **Vertical rhythm: generous between blocks, denser within.** Cards don't drown in interior padding, but they sit in space.
 6. **Motion is meaningful or absent.** Transitions ≤150 ms, only on state change (hover, expand, focus). No decorative animation. Respect `prefers-reduced-motion`.
-7. **Warm neutrals, never blue-grey.** Greys carry yellow-brown undertones in both light and dark modes. Reduces visual fatigue across long shifts.
-8. **Readability is non-negotiable.** WCAG AA minimum, AAA where it costs nothing. Clinically distinguishable glyphs (`1`/`l`/`I`, `0`/`O`) via Inter's `cv11` feature. Tabular numerals for amounts, doses, times and FDI tooth numbers.
+7. **Cool clinical neutrals.** Canvas `#F3F7F8`, white surfaces, navy ink. Dark mode uses the same navy family, not a warm brown.
+8. **Readability is non-negotiable.** WCAG AA minimum, AAA where it costs nothing. The UI face is Cairo (Arabic-first), with Inter kept as a Latin fallback. Tabular numerals for amounts, doses, times and FDI tooth numbers use `.tnum`. Arabic headings do not use negative letter-spacing.
 
 ---
 
@@ -34,46 +34,52 @@ All colours are exposed as CSS custom properties on `:root` (light) and `.dark` 
 
 | Token | Value | Role |
 |---|---|---|
-| `--color-canvas` | `#FBFAF8` | Page background (warm off-white) |
+| `--color-canvas` | `#F3F7F8` | Page background |
 | `--color-surface` | `#FFFFFF` | Cards, modals, popovers |
-| `--color-surface-muted` | `#F4F2EF` | Alternating rows, sidebar, grouped sections |
-| `--color-surface-sunken` | `#EFEDE9` | Inputs, code blocks, inactive areas |
-| `--color-border-subtle` | `rgba(15, 17, 22, 0.06)` | Dividers between rows |
-| `--color-border` | `rgba(15, 17, 22, 0.10)` | Card borders, input borders |
-| `--color-border-strong` | `rgba(15, 17, 22, 0.16)` | Hover borders, soft focus |
-| `--color-text` | `rgba(15, 17, 22, 0.92)` | Body and headings |
-| `--color-text-muted` | `#615D59` | Secondary text, descriptions |
-| `--color-text-subtle` | `#94908A` | Placeholders, metadata |
-| `--color-text-disabled` | `#BAB6B0` | Disabled states |
+| `--color-surface-muted` | `#E6EEEF` | Alternating rows, grouped sections |
+| `--color-surface-sunken` | `#DCE6E8` | Inputs, inactive areas |
+| `--color-border-subtle` | `rgba(22, 50, 79, 0.08)` | Dividers between rows |
+| `--color-border` | `rgba(22, 50, 79, 0.14)` | Card borders, input borders |
+| `--color-border-strong` | `rgba(22, 50, 79, 0.22)` | Hover borders, soft focus |
+| `--color-text` | `#16324F` | Body and headings |
+| `--color-text-muted` | `#3E5670` | Secondary text, descriptions |
+| `--color-text-subtle` | `#4A6278` | Placeholders, metadata |
+| `--color-text-disabled` | `#8AA0B0` | Disabled states |
+| `--color-nav` | `#16324F` | Application shell |
+| `--color-primary` | `#0F766E` | Primary actions |
 
 ### 2.2 Surfaces and text — Dark mode
 
-Inspired by Linear/Height. Surfaces get **lighter as elevation increases** (the inverse of light mode). This communicates depth without shadows, which barely register in dark UIs. Surfaces are warm dark, not blue-black.
+Surfaces get **lighter as elevation increases**. The palette stays in the navy family.
 
 | Token | Value | Role |
 |---|---|---|
-| `--color-canvas` | `#161513` | Page background |
-| `--color-surface` | `#1E1C19` | Cards, modals, sidebar |
-| `--color-surface-muted` | `#252320` | Alternating rows |
-| `--color-surface-sunken` | `#121110` | Inputs, inactive areas |
-| `--color-border-subtle` | `rgba(255, 250, 240, 0.06)` | Dividers |
-| `--color-border` | `rgba(255, 250, 240, 0.10)` | Borders |
-| `--color-border-strong` | `rgba(255, 250, 240, 0.18)` | Hover, soft focus |
-| `--color-text` | `rgba(255, 250, 240, 0.92)` | Body |
-| `--color-text-muted` | `#A39E97` | Secondary |
-| `--color-text-subtle` | `#787570` | Placeholder |
-| `--color-text-disabled` | `#525049` | Disabled |
+| `--color-canvas` | `#0E1A24` | Page background |
+| `--color-surface` | `#15283A` | Cards, modals |
+| `--color-surface-muted` | `#1C3348` | Alternating rows |
+| `--color-surface-sunken` | `#0A141C` | Inputs, inactive areas |
+| `--color-border-subtle` | `rgba(243, 247, 248, 0.08)` | Dividers |
+| `--color-border` | `rgba(243, 247, 248, 0.14)` | Borders |
+| `--color-border-strong` | `rgba(243, 247, 248, 0.22)` | Hover, soft focus |
+| `--color-text` | `#F3F7F8` | Body |
+| `--color-text-muted` | `#C5D5E0` | Secondary |
+| `--color-text-subtle` | `#8AA4B8` | Placeholder |
+| `--color-text-disabled` | `#5C7388` | Disabled |
+| `--color-nav` | `#0E2438` | Application shell |
+| `--color-primary` | `#5EEAD4` | Primary on dark surfaces |
 
 ### 2.3 Primary
 
-Tailwind `sky` family, with the 500 used as the canonical primary in light and the 400 in dark (compensates for reduced colour vivacity on dark backgrounds).
+Custom `clinic` ramp in `main.css`. Light mode uses `#0F766E` (about 5.5:1 with white). Dark mode uses `#5EEAD4` as the token; solid controls keep dark text on that lighter fill.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--color-primary` | `#0EA5E9` (sky-500) | `#38BDF8` (sky-400) | Primary CTAs, links, selection rings |
-| `--color-primary-hover` | `#0284C7` (sky-600) | `#7DD3FC` (sky-300) | Hover state |
-| `--color-primary-soft` | `#E0F2FE` (sky-100) | `rgba(56,189,248,0.12)` | Active nav pill, highlight backgrounds |
-| `--color-primary-soft-text` | `#0369A1` (sky-700) | `#7DD3FC` (sky-300) | Text on `--color-primary-soft` |
+| `--color-primary` | `#0F766E` | `#5EEAD4` | Primary CTAs, links, selection rings |
+| `--color-primary-hover` | `#0C5F59` | `#99F6E4` | Hover state |
+| `--color-primary-soft` | `#CCFBF1` | `rgba(45,212,191,0.14)` | Highlight backgrounds |
+| `--color-primary-soft-text` | `#0F766E` | `#99F6E4` | Text on `--color-primary-soft` |
+
+The shell active item uses `--color-nav-active` (`#0F766E`) with `#F3F7F8` text in both modes, so the active row does not depend on the lighter dark-mode primary.
 
 ### 2.4 Semantic colours
 
@@ -88,7 +94,7 @@ Each semantic role has **three tokens**:
 | Role | Accent (light) | Accent (dark) | Soft bg (light) | Soft bg (dark) | Text (light) | Text (dark) | Use |
 |---|---|---|---|---|---|---|---|
 | `success` | `#0F9D58` | `#34D399` | `#E6F6EC` | `rgba(52,211,153,0.10)` | `#15803D` | `#86EFAC` | Paid, completed, performed |
-| `info` | `#0284C7` | `#7DD3FC` | `#E0F2FE` | `rgba(125,211,252,0.10)` | `#075985` | `#BAE6FD` | Informational badges |
+| `info` | `#1D4ED8` | `#93C5FD` | `#E8F0FE` | `rgba(147,197,253,0.12)` | `#1E3A8A` | `#DBEAFE` | Informational badges |
 | `warning` | `#D97706` | `#F59E0B` | `#FEF3E2` | `rgba(245,158,11,0.12)` | `#9A3412` | `#FCD34D` | Pending, expiring plan, scheduling overlap |
 | `danger` | `#DC2626` | `#F87171` | `#FEE7E7` | `rgba(248,113,113,0.12)` | `#991B1B` | `#FCA5A5` | Allergies, contraindications, conflicts, deletion, billing errors, validation errors |
 
@@ -115,12 +121,10 @@ Per-professional colours are assigned in `useProfessionals()`. Calendar blocks r
 
 ### 3.1 Font
 
-- **Family:** `Inter Variable`, auto-hosted via `@fontsource-variable/inter` (no CDN). Fallback chain: `-apple-system, system-ui, "Segoe UI", Helvetica, Arial`.
-- **Weights loaded:** 400, 500, 600, 700 (variable axis covers all).
-- **OpenType features (global):**
-  - `"cv11"` — alternate `1`/`l`/`I` to disambiguate in clinical data.
-  - `"ss01"` — single-storey `a` (cleaner at small sizes).
-  - `"tnum"` — tabular numerals so amounts, doses, times and FDI tooth numbers align in tables.
+- **Family:** `Cairo Variable` first (already bundled via `@fontsource-variable/cairo`), then `Inter Variable` as a Latin fallback. No new font package.
+- **Weights loaded:** the variable axis covers 400–700.
+- **OpenType:** tabular numerals stay opt-in via `.tnum`. Inter's `cv11` / `ss01` are not applied globally, because Cairo is the primary face.
+- **Direction:** Arabic (`dir=rtl`) zeroes negative heading tracking. Prefer logical properties (`margin-inline`, `text-align: start`).
 
 ### 3.2 Scale
 

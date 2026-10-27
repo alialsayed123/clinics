@@ -15,6 +15,8 @@ from io import BytesIO
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
+from app.core.branding import product_name
+
 if TYPE_CHECKING:
     from app.core.auth.models import Clinic
     from app.modules.patients.models import Patient
@@ -373,6 +375,10 @@ _LABELS = {
 }
 # pt-BR reuses pt labels as there is no differing words so far.
 _LABELS["pt-BR"] = _LABELS["pt"]
+for _code, _row in _LABELS.items():
+    generated = _row.get("generated_by")
+    if isinstance(generated, str) and "DentalPin" in generated:
+        _row["generated_by"] = generated.replace("DentalPin", product_name(_code))
 
 
 class DocumentPDFService:

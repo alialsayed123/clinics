@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "DentalPin",
+    "name": "Dental Clinic",
     "tagline": "Gestione dello studio dentistico"
   },
   "demo": {
@@ -79,7 +79,7 @@
     "next": "Avanti",
     "back": "Indietro",
     "submit": "Crea il mio studio",
-    "success": "Fatto! Benvenuto in DentalPin",
+    "success": "Fatto! Benvenuto in Dental Clinic",
     "firstNameRequired": "Inserisci il nome",
     "lastNameRequired": "Inserisci il cognome",
     "emailRequired": "Inserisci l'e-mail",
@@ -995,7 +995,7 @@
       "afternoon": "Buon pomeriggio",
       "evening": "Buonasera"
     },
-    "welcome": "Benvenuto in DentalPin",
+    "welcome": "Benvenuto in Dental Clinic",
     "welcomeMessage": "Inizia creando il tuo primo paziente.",
     "quickActions": {
       "newAppointment": "Nuovo appuntamento",
@@ -1296,14 +1296,14 @@
       "copy": "Copia link",
       "copied": "Link copiato",
       "whatsapp": "Invia via WhatsApp",
-      "shareText": "Ciao {name}, ecco il tuo accesso a DentalPin. Aprilo e scegli la tua password: {url}",
+      "shareText": "Ciao {name}, ecco il tuo accesso a Dental Clinic. Aprilo e scegli la tua password: {url}",
       "secretNote": "Trattalo come una password: chiunque abbia il link può accedere a questo account.",
       "passwordOptionalHelp": "Lascia vuoto per generare un link di accesso da inviare via WhatsApp o e-mail.",
       "passwordOptionalPlaceholder": "Facoltativa",
       "createAndLink": "Crea e genera link",
       "rowAction": "Link di accesso",
       "setPasswordTitle": "Scegli la tua password",
-      "setPasswordSubtitle": "Sei stato invitato su DentalPin. Crea la tua password per accedere.",
+      "setPasswordSubtitle": "Sei stato invitato su Dental Clinic. Crea la tua password per accedere.",
       "setPasswordSubmit": "Salva e accedi",
       "invalidToken": "Questo link non è valido o è già stato usato. Chiedi un nuovo link all'amministratore dello studio."
     }

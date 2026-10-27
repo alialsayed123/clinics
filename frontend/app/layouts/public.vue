@@ -3,24 +3,30 @@
  * Patient-facing layout — no app sidebar, no sticky chrome.
  * Used by ``/p/budget/<token>`` (ADR 0006). Mobile-first.
  */
+import { brandAttribution } from '~/config/brand'
+
+const { t, locale } = useI18n()
+const attribution = computed(() => brandAttribution(locale.value))
 </script>
 
 <template>
-  <div class="min-h-screen bg-[var(--ui-bg)] flex flex-col">
-    <header class="border-b border-[var(--ui-border)] bg-[var(--ui-bg-elevated)]">
+  <div class="min-h-screen bg-canvas flex flex-col">
+    <header class="border-b border-subtle bg-surface">
       <div class="max-w-3xl mx-auto px-4 py-3 flex items-center gap-2">
-        <UIcon
-          name="i-lucide-tooth"
-          class="w-6 h-6 text-[var(--ui-primary)]"
+        <BrandMark
+          :size="28"
+          decorative
         />
-        <span class="font-semibold tracking-tight">DentalPin</span>
+        <span class="text-ui text-[var(--color-nav)] dark:text-[var(--color-text)]">{{ t('app.name') }}</span>
       </div>
     </header>
     <main class="flex-1">
       <slot />
     </main>
-    <footer class="border-t border-[var(--ui-border)] py-4 text-center text-xs text-[var(--ui-text-muted)]">
-      <span>DentalPin · {{ new Date().getFullYear() }}</span>
+    <footer class="border-t border-subtle py-4 px-4 text-center text-caption text-subtle">
+      <p class="text-pretty">
+        {{ attribution }}
+      </p>
     </footer>
   </div>
 </template>

@@ -7,6 +7,8 @@ from typing import ClassVar
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.core.branding import PRODUCT_NAME_AR
+
 MIN_SECRET_KEY_LENGTH = 32
 
 # Prefixes and names the root .env legitimately carries for its other two
@@ -186,7 +188,7 @@ class Settings(BaseSettings):
 
     # Default sender
     EMAIL_FROM_ADDRESS: str = "noreply@dentalpin.com"
-    EMAIL_FROM_NAME: str = "DentalPin"
+    EMAIL_FROM_NAME: str = PRODUCT_NAME_AR
 
     # Copilot / agentic layer (app/core/llm/). OpenAI, Anthropic, Gemini,
     # OpenRouter, Groq and Ollama are the live providers; per-clinic

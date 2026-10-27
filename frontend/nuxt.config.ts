@@ -2,6 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 
+import { brand } from './app/config/brand'
+
 /**
  * Load Nuxt Layer paths from `modules.json`.
  *
@@ -80,9 +82,9 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'DentalPin',
+      title: brand.nameAr,
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
+        { rel: 'icon', type: 'image/svg+xml', href: brand.faviconSrc }
       ]
     }
   },
@@ -110,9 +112,9 @@ export default defineNuxtConfig({
       // Client-side (browser)
       apiBaseUrl: process.env.API_BASE_URL || 'http://localhost:8000',
       demoMode: process.env.NUXT_PUBLIC_DEMO_MODE === 'true',
-      // Documentation portal origin used by the in-app help drawer
-      // (Fase 5 of issue #75). Empty disables the help button.
-      docsUrl: process.env.NUXT_PUBLIC_DOCS_URL || 'https://docs.dentalpin.com',
+      // Help drawer origin. Empty hides the button. There is no default
+      // docs site for this deployment — set NUXT_PUBLIC_DOCS_URL when one exists.
+      docsUrl: process.env.NUXT_PUBLIC_DOCS_URL || '',
       // Module layers baked into this build. `usePermissions().can()`
       // hides their permissions while the backend reports the module as
       // not installed (prod bakes every layer — see Dockerfile.prod).
@@ -131,6 +133,33 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-01-15',
 
   vite: {
+    plugins: [
+      {
+        // Vite 8's native JSON plugin parses every `*.json` module. @nuxtjs/i18n
+        // 9 precompiles locale files to JavaScript first, and the native plugin
+        // then tries to JSON.parse that JavaScript (nuxt/nuxt#35776). Leaving
+        // locale JSON to the native plugin keeps a default export the runtime
+        // message compiler can load. `bundle.runtimeOnly` stays false.
+        // Vite 7 still ships a JS `vite:json` plugin that unplugin already
+        // skips for locale files. Applying this skip there leaves the JSON
+        // uncompiled and the locale worker dies with "IPC connection closed".
+        name: 'i18n-locale-json-vite8',
+        configResolved(config) {
+          if (config.plugins.some(plugin => plugin?.name === 'vite:json')) return
+          const resource = config.plugins.find(plugin => plugin?.name === 'unplugin-vue-i18n:resource')
+          const transform = resource?.transform
+          if (!transform) return
+          const original = typeof transform === 'function' ? transform : transform.handler
+          if (typeof original !== 'function') return
+          const skipCompiledLocaleJson = function (this: unknown, code: string, id: string, ...args: unknown[]) {
+            if (id.split('?')[0]?.endsWith('.json')) return null
+            return original.call(this, code, id, ...args)
+          }
+          if (typeof transform === 'function') resource.transform = skipCompiledLocaleJson
+          else transform.handler = skipCompiledLocaleJson
+        }
+      }
+    ],
     optimizeDeps: {
       // Pre-bundle deps that Vite otherwise discovers at runtime. Runtime
       // discovery triggers a full page reload, which in CI races Playwright's

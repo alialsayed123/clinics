@@ -8,6 +8,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.branding import product_name
 from app.core.email import EmailResult, email_service
 from app.core.i18n_names import catalog_name
 
@@ -523,22 +524,23 @@ class NotificationService:
             use_tls=use_tls,
             use_ssl=use_ssl,
             default_from_email=from_email,
-            default_from_name="DentalPin",
+            default_from_name=product_name("es"),
         )
 
         # Send test email
+        shown = product_name("es")
         message = EmailMessage(
             to_email=to_email,
-            subject="DentalPin - Test de conexión SMTP",
-            body_html="""
+            subject=f"{shown} - Test de conexión SMTP",
+            body_html=f"""
             <html>
-            <body style="font-family: sans-serif; padding: 20px;">
+            <body style="font-family: Cairo, 'Noto Naskh Arabic', Tahoma, sans-serif; padding: 20px;">
                 <h2>Conexión SMTP exitosa</h2>
                 <p>Este es un email de prueba de la configuración SMTP de tu clínica.</p>
                 <p>Si has recibido este mensaje, la configuración está funcionando correctamente.</p>
                 <hr>
                 <p style="color: #666; font-size: 12px;">
-                    Enviado desde DentalPin
+                    Enviado desde {shown}
                 </p>
             </body>
             </html>
@@ -681,23 +683,24 @@ class NotificationService:
         """Send a test email to verify configuration."""
         from app.core.email.providers.base import EmailMessage
 
+        shown = product_name("es")
         message = EmailMessage(
             to_email=to_email,
-            subject="DentalPin - Test de conexión de email",
-            body_html="""
+            subject=f"{shown} - Test de conexión de email",
+            body_html=f"""
             <html>
-            <body style="font-family: sans-serif; padding: 20px;">
+            <body style="font-family: Cairo, 'Noto Naskh Arabic', Tahoma, sans-serif; padding: 20px;">
                 <h2>¡Conexión exitosa!</h2>
-                <p>Este es un email de prueba de DentalPin.</p>
+                <p>Este es un email de prueba de {shown}.</p>
                 <p>Si has recibido este mensaje, la configuración de email está funcionando correctamente.</p>
                 <hr>
                 <p style="color: #666; font-size: 12px;">
-                    Enviado desde DentalPin
+                    Enviado desde {shown}
                 </p>
             </body>
             </html>
             """,
-            body_text="¡Conexión exitosa! Este es un email de prueba de DentalPin.",
+            body_text=f"¡Conexión exitosa! Este es un email de prueba de {shown}.",
         )
 
         return await email_service.send(message)

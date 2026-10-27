@@ -55,13 +55,11 @@ async function onSubmit() {
 <template>
   <div class="w-full max-w-[440px] p-4 sm:p-6">
     <div class="text-center mb-6">
-      <img
-        src="/logo-icon.svg"
-        alt="DentalPin"
-        width="56"
-        height="56"
+      <BrandMark
+        :size="56"
+        decorative
         class="mx-auto mb-3"
-      >
+      />
       <h1 class="text-h1 text-default">
         {{ t('settings.invite.setPasswordTitle') }}
       </h1>
@@ -131,6 +129,7 @@ async function onSubmit() {
         <UButton
           type="submit"
           color="primary"
+          variant="solid"
           block
           :loading="isLoading"
           :disabled="isLoading"

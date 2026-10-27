@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ subject | default('DentalPin') }}{% endblock %}</title>
+    <title>{% block title %}{{ subject | default(product_name) }}{% endblock %}</title>
     <style>
         /* Reset styles */
         body, table, td, p, a, li {
@@ -29,7 +29,7 @@
             padding: 0;
             width: 100%;
             background-color: #f4f4f5;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-family: 'Cairo', 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
             font-size: 16px;
             line-height: 1.5;
             color: #18181b;
@@ -239,7 +239,7 @@
         <div class="email-card">
             <!-- Header -->
             <div class="email-header">
-                <span class="logo">{{ clinic_name | default('DentalPin') }}</span>
+                <span class="logo">{{ clinic_name | default(product_name) }}</span>
             </div>
 
             <!-- Body -->
@@ -250,7 +250,7 @@
             <!-- Footer -->
             <div class="email-footer">
                 {% block footer %}
-                <p>{{ footer_sent_by | default('Este email fue enviado por ' ~ (clinic_name | default('DentalPin'))) }}</p>
+                <p>{{ footer_sent_by | default(clinic_name | default(product_name)) }}</p>
                 {% if clinic_phone %}
                 <p>Tel: <span dir="ltr">{{ clinic_phone }}</span></p>
                 {% endif %}
@@ -261,8 +261,15 @@
             </div>
         </div>
 
-        <p style="text-align: center; margin-top: 20px; font-size: 12px; color: #a1a1aa;">
-            Powered by <a href="https://dentalpin.com" style="color: #3b82f6; text-decoration: none;">DentalPin</a>
+        <p style="text-align: center; margin-top: 20px; font-size: 12px; color: #64748b;">
+            {% if product_url %}
+            <a href="{{ product_url }}" style="color: #0F766E; text-decoration: none;">{{ product_name }}</a>
+            {% else %}
+            {{ product_name }}
+            {% endif %}
+        </p>
+        <p style="text-align: center; margin-top: 8px; font-size: 11px; color: #94a3b8; line-height: 1.45;">
+            {{ product_attribution }}
         </p>
     </div>
 </body>

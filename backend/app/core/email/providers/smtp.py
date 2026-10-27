@@ -17,6 +17,7 @@ from email.mime.text import MIMEText
 from email.utils import formataddr, formatdate, make_msgid
 from functools import partial
 
+from app.core.branding import PRODUCT_NAME_AR
 from app.core.email.providers.base import (
     EmailMessage,
     EmailProvider,
@@ -44,7 +45,7 @@ class SMTPProvider(EmailProvider):
         use_ssl: bool = False,
         timeout: int = 30,
         default_from_email: str = "noreply@example.com",
-        default_from_name: str = "DentalPin",
+        default_from_name: str = PRODUCT_NAME_AR,
     ):
         """Initialize the SMTP provider.
 

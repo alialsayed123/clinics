@@ -12,10 +12,15 @@ withDefaults(defineProps<Props>(), {
 
 <template>
   <div class="flex flex-col items-center justify-center text-center py-12 px-6">
-    <UIcon
-      :name="icon"
-      class="w-8 h-8 text-subtle mb-4"
-    />
+    <div
+      class="mb-4 flex items-center justify-center size-12 rounded-token-lg bg-[var(--color-primary-soft)] text-[var(--color-primary-soft-text)]"
+      aria-hidden="true"
+    >
+      <UIcon
+        :name="icon"
+        class="w-6 h-6"
+      />
+    </div>
     <h3 class="text-h2 text-default mb-1">
       {{ title }}
     </h3>

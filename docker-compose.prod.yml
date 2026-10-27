@@ -100,7 +100,7 @@ services:
       # so one image serves every deployment — nothing is baked in.
       NUXT_PUBLIC_API_BASE_URL: ${PUBLIC_URL:-http://localhost}
       API_BASE_URL_SERVER: http://backend:8000
-      NUXT_PUBLIC_DOCS_URL: ${DOCS_URL:-https://docs.dentalpin.com}
+      NUXT_PUBLIC_DOCS_URL: ${DOCS_URL:-}
       # Content-Security-Policy rollout (#355): report | enforce | off.
       # Report-Only by default; violations are logged by the backend
       # (`grep "csp violation"`). Flip to enforce once the log is quiet.

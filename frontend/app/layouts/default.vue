@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { groupNavigationItems } from '~/utils/navigation'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const auth = useAuth()
 const clinic = useClinic()
 const { navigationItems, ensureLoaded } = useModules()
@@ -103,6 +103,15 @@ function sectionLabel(key: string): string {
 }
 
 // Check if nav item is active
+const isRtl = computed(() => locale.value === 'ar')
+const drawerSide = computed(() => (isRtl.value ? 'right' : 'left'))
+const collapseIcon = computed(() => {
+  if (isSidebarCollapsed.value) {
+    return isRtl.value ? 'i-lucide-panel-right-open' : 'i-lucide-panel-left-open'
+  }
+  return isRtl.value ? 'i-lucide-panel-right-close' : 'i-lucide-panel-left-close'
+})
+
 function isActive(to: string): boolean {
   if (to === '/') {
     return route.path === '/'
@@ -126,28 +135,25 @@ function isActive(to: string): boolean {
   <div class="min-h-screen flex bg-canvas">
     <!-- Desktop/tablet sidebar (hidden on mobile) -->
     <aside
-      class="hidden md:flex fixed inset-y-0 start-0 z-50 flex-col bg-surface-muted transition-[width] duration-150 ease-out"
+      class="hidden md:flex fixed inset-y-0 start-0 z-50 flex-col bg-[var(--color-nav)] text-[var(--color-nav-text)] border-e border-white/10 transition-[width] duration-150 ease-out"
       :class="isSidebarCollapsed ? 'w-16' : 'w-60'"
     >
       <!-- Logo -->
       <div class="flex items-center h-14 px-4">
         <NuxtLink
           to="/"
-          class="flex items-center gap-2 overflow-hidden"
-          aria-label="DentalPin"
+          class="flex items-center gap-2 overflow-hidden rounded-token-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)]"
+          :aria-label="t('app.name')"
         >
-          <img
-            src="/logo-icon.svg"
-            alt=""
-            width="32"
-            height="32"
-            class="shrink-0"
-          >
+          <BrandMark
+            :size="32"
+            decorative
+          />
           <span
             v-if="!isSidebarCollapsed"
-            class="text-h2 text-default truncate"
+            class="text-h2 truncate"
           >
-            DentalPin
+            {{ t('app.name') }}
           </span>
         </NuxtLink>
       </div>
@@ -162,6 +168,7 @@ function isActive(to: string): boolean {
           :icon="item.icon"
           :active="isActive(item.to)"
           :hide-label="isSidebarCollapsed"
+          tone="inverse"
         />
         <div
           v-for="group in mainNavGroups.groups"
@@ -173,7 +180,7 @@ function isActive(to: string): boolean {
             type="button"
             :aria-expanded="!collapsedSections[group.key]"
             :aria-controls="`nav-section-${group.key}`"
-            class="w-full flex items-center gap-2 px-3 py-3 text-caption text-subtle uppercase tracking-wide hover:text-default"
+            class="w-full flex items-center gap-2 px-3 py-3 text-caption text-[var(--color-nav-muted)] hover:text-[var(--color-nav-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)] rounded-token-md"
             @click="toggleSection(group.key)"
           >
             <span
@@ -182,7 +189,7 @@ function isActive(to: string): boolean {
             >{{ sectionLabel(group.key) }}</span>
             <UIcon
               name="i-lucide-chevron-down"
-              class="w-4 h-4 shrink-0 transition-transform"
+              class="ms-auto w-4 h-4 shrink-0 transition-transform"
               :class="{ 'rotate-180': !collapsedSections[group.key] }"
             />
           </button>
@@ -200,13 +207,14 @@ function isActive(to: string): boolean {
               :label="item.label"
               :icon="item.icon"
               :active="isActive(item.to)"
+              tone="inverse"
             />
           </div>
         </div>
       </nav>
 
       <!-- User section -->
-      <div class="px-3 py-3 border-t border-subtle">
+      <div class="px-3 py-3 border-t border-white/10">
         <div
           v-if="auth.user.value"
           class="flex items-center gap-3"
@@ -221,10 +229,10 @@ function isActive(to: string): boolean {
             v-if="!isSidebarCollapsed"
             class="flex-1 min-w-0"
           >
-            <p class="text-ui text-default truncate">
+            <p class="text-ui truncate">
               {{ auth.user.value.first_name }} {{ auth.user.value.last_name }}
             </p>
-            <p class="text-caption text-subtle truncate">
+            <p class="text-caption text-[var(--color-nav-muted)] truncate">
               {{ auth.user.value.email }}
             </p>
           </div>
@@ -233,11 +241,11 @@ function isActive(to: string): boolean {
             :to="settingsItem.to"
             :title="settingsItem.label"
             :aria-label="settingsItem.label"
-            class="shrink-0 p-1.5 rounded-token-md transition-colors"
+            class="shrink-0 p-1.5 rounded-token-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)]"
             :class="[
               isActive(settingsItem.to)
-                ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary-soft-text)]'
-                : 'text-muted hover:bg-surface hover:text-default'
+                ? 'bg-[var(--color-nav-active)] text-[var(--color-nav-active-text)]'
+                : 'text-[var(--color-nav-muted)] hover:bg-white/10 hover:text-[var(--color-nav-text)]'
             ]"
           >
             <UIcon
@@ -252,9 +260,9 @@ function isActive(to: string): boolean {
     <!-- Mobile drawer nav -->
     <USlideover
       v-model:open="mobileNavOpen"
-      side="left"
-      :title="t('nav.menu', 'Menú')"
-      :ui="{ content: 'w-72 max-w-[80vw] bg-surface-muted' }"
+      :side="drawerSide"
+      :title="t('nav.menu')"
+      :ui="{ content: 'w-72 max-w-[85vw] bg-[var(--color-nav)] text-[var(--color-nav-text)]' }"
     >
       <template #content>
         <div class="flex flex-col h-full">
@@ -262,25 +270,23 @@ function isActive(to: string): boolean {
           <div class="flex items-center justify-between h-14 px-4">
             <NuxtLink
               to="/"
-              class="flex items-center gap-2 overflow-hidden"
-              aria-label="DentalPin"
+              class="flex items-center gap-2 overflow-hidden rounded-token-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)]"
+              :aria-label="t('app.name')"
               @click="mobileNavOpen = false"
             >
-              <img
-                src="/logo-icon.svg"
-                alt=""
-                width="32"
-                height="32"
-                class="shrink-0"
-              >
-              <span class="text-h2 text-default truncate">DentalPin</span>
+              <BrandMark
+                :size="32"
+                decorative
+              />
+              <span class="text-h2 truncate">{{ t('app.name') }}</span>
             </NuxtLink>
             <UButton
               variant="ghost"
               color="neutral"
               size="sm"
               icon="i-lucide-x"
-              :aria-label="t('nav.close', 'Cerrar')"
+              class="text-[var(--color-nav-text)] hover:bg-white/10"
+              :aria-label="t('nav.close')"
               @click="mobileNavOpen = false"
             />
           </div>
@@ -295,6 +301,7 @@ function isActive(to: string): boolean {
               :icon="item.icon"
               :active="isActive(item.to)"
               padded="roomy"
+              tone="inverse"
             />
             <div
               v-for="group in mainNavGroups.groups"
@@ -305,7 +312,7 @@ function isActive(to: string): boolean {
                 type="button"
                 :aria-expanded="!collapsedSections[group.key]"
                 :aria-controls="`nav-section-m-${group.key}`"
-                class="w-full flex items-center gap-2 px-3 py-3 text-caption text-subtle uppercase tracking-wide"
+                class="w-full flex items-center gap-2 px-3 py-3 text-caption text-[var(--color-nav-muted)] hover:text-[var(--color-nav-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)] rounded-token-md"
                 @click="toggleSection(group.key)"
               >
                 <span
@@ -314,7 +321,7 @@ function isActive(to: string): boolean {
                 >{{ sectionLabel(group.key) }}</span>
                 <UIcon
                   name="i-lucide-chevron-down"
-                  class="w-4 h-4 shrink-0 transition-transform"
+                  class="ms-auto w-4 h-4 shrink-0 transition-transform"
                   :class="{ 'rotate-180': !collapsedSections[group.key] }"
                 />
               </button>
@@ -333,13 +340,14 @@ function isActive(to: string): boolean {
                   :icon="item.icon"
                   :active="isActive(item.to)"
                   padded="roomy"
+                  tone="inverse"
                 />
               </div>
             </div>
           </nav>
 
           <!-- User section -->
-          <div class="px-3 py-3 border-t border-subtle">
+          <div class="px-3 py-3 border-t border-white/10">
             <div
               v-if="auth.user.value"
               class="flex items-center gap-3"
@@ -350,10 +358,10 @@ function isActive(to: string): boolean {
                 class="shrink-0"
               />
               <div class="flex-1 min-w-0">
-                <p class="text-ui text-default truncate">
+                <p class="text-ui truncate">
                   {{ auth.user.value.first_name }} {{ auth.user.value.last_name }}
                 </p>
-                <p class="text-caption text-subtle truncate">
+                <p class="text-caption text-[var(--color-nav-muted)] truncate">
                   {{ auth.user.value.email }}
                 </p>
               </div>
@@ -362,11 +370,11 @@ function isActive(to: string): boolean {
                 :to="settingsItem.to"
                 :title="settingsItem.label"
                 :aria-label="settingsItem.label"
-                class="shrink-0 p-2 rounded-token-md transition-colors"
+                class="shrink-0 p-2 rounded-token-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)]"
                 :class="[
                   isActive(settingsItem.to)
-                    ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary-soft-text)]'
-                    : 'text-muted hover:bg-surface hover:text-default'
+                    ? 'bg-[var(--color-nav-active)] text-[var(--color-nav-active-text)]'
+                    : 'text-[var(--color-nav-muted)] hover:bg-white/10 hover:text-[var(--color-nav-text)]'
                 ]"
               >
                 <UIcon
@@ -396,7 +404,7 @@ function isActive(to: string): boolean {
           color="neutral"
           size="sm"
           icon="i-lucide-menu"
-          :aria-label="t('nav.openMenu', 'Abrir menú')"
+          :aria-label="t('nav.openMenu')"
           @click="mobileNavOpen = true"
         />
 
@@ -406,8 +414,8 @@ function isActive(to: string): boolean {
           variant="ghost"
           color="neutral"
           size="sm"
-          :icon="isSidebarCollapsed ? 'i-lucide-panel-left-open' : 'i-lucide-panel-left-close'"
-          :aria-label="t('nav.toggleSidebar', 'Alternar barra lateral')"
+          :icon="collapseIcon"
+          :aria-label="t('nav.toggleSidebar')"
           @click="toggleSidebar"
         />
 
@@ -419,7 +427,7 @@ function isActive(to: string): boolean {
               name="i-lucide-building-2"
               class="w-4 h-4 text-subtle shrink-0"
             />
-            <span class="text-ui text-muted truncate">
+            <span class="text-ui text-[var(--color-nav)] dark:text-[var(--color-text)] truncate">
               {{ clinic.clinicName.value || t('nav.defaultClinicName') }}
             </span>
           </div>
