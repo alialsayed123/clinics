@@ -1,5 +1,5 @@
 name: Feature request
-description: Propose something DentalPin should do
+description: Propose a change to this clinic product
 labels: ["enhancement"]
 body:
   - type: textarea
@@ -24,8 +24,7 @@ body:
     attributes:
       label: Which module
       description: |
-        Leave blank if unsure. See
-        [docs/modules-catalog.md](https://github.com/dentalpin/dentalpin/blob/main/docs/modules-catalog.md).
+        Leave blank if unsure. See docs/modules-catalog.md in this repository.
       placeholder: agenda
 
   - type: input

@@ -1,333 +1,150 @@
-# DentalPin
+# عيادة الأسنان
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](./README.md)
-[![es](https://img.shields.io/badge/lang-es-yellow.svg)](./README.es.md)
-[![fr](https://img.shields.io/badge/lang-fr-blue.svg)](./README.fr.md)
-[![pt](https://img.shields.io/badge/lang-pt-brightgreen.svg)](./README.pt.md)
-[![ta](https://img.shields.io/badge/lang-ta-green.svg)](./README.ta.md)
-[![te](https://img.shields.io/badge/lang-te-teal.svg)](./README.te.md)
-[![hi](https://img.shields.io/badge/lang-hi-FF9933.svg)](./README.hi.md)
-[![de](https://img.shields.io/badge/lang-de-black.svg)](./README.de.md)
-[![hu](https://img.shields.io/badge/lang-hu-orange.svg)](./README.hu.md)
-[![pl](https://img.shields.io/badge/lang-pl-lightgrey.svg)](./README.pl.md)
-[![it](https://img.shields.io/badge/lang-it-blueviolet.svg)](./README.it.md)
+نسخة تشغيل عربية الاتجاه من برنامج إدارة عيادة أسنان. الاسم الظاهر `عيادة الأسنان` / `Dental Clinic` عنوان عمل مؤقت، وليس علامة مسجّلة. المصدر مبني على DentalPin، ويبقى خاضعًا لرخصته كما هي في الملفات المحتفظ بها. هذه النسخة لا تحمل ترخيصًا مستقلًا ولا تُوصف بأنها غير مقيّدة.
 
-**Source-available (BSL 1.1) dental clinic management software, converting to Apache 2.0 four years after publication.** Patients, odontogram, scheduling,
-treatment plans, billing and a built-in AI copilot — modular, self-hosted, API-first.
+## ما يعمل حاليًا
 
-### ▶ [**Try the live demo**](https://demo.dentalpin.com)
+الواجهة والواجهة البرمجية تغطيان، حسب الوحدات المثبّتة في القاعدة:
 
-Sign in with `admin@demo.clinic` / `demo1234` — full admin access to a seeded clinic.
-Reset every night, so poke at anything.
+- المرضى والمواعيد والتقويم
+- مخطط الأسنان وخطط العلاج والملفات السريرية المرفقة بالوحدات المثبتة
+- الفوترة والمدفوعات والمستندات
+- المساعد داخل العيادة، عند تفعيل إعداداته
+- وحدات ضرائب وفوترة قُطرية اختيارية (إسبانيا، إيطاليا، المجر، الهند). ليست مسار عيادة سورية، وتبقى في الشجرة لأن حذفها يكسر نقطة الدخول والاختبارات
 
-[![DentalPin — patient record with odontogram](docs/screenshots/patients.png)](https://demo.dentalpin.com)
+لا يوجد إعداد جاهز لعملة سورية أو منطقتها الزمنية. بلد غير معروف، ومنها سورية، يقع على الافتراضي العام (`EUR` و`UTC` في الإعداد المسبق، وافتراض العيادة `Europe/Madrid` و`EUR`).
 
-<sub>[Website](https://www.dentalpin.com) · [Docs](https://docs.dentalpin.com) · [Telegram](https://t.me/dentalpin) · [More screenshots ↓](#screenshots)</sub>
+## التقنية
 
-## Why DentalPin?
+| الطبقة | التقنية |
+| --- | --- |
+| الواجهة | Vue 3، Nuxt 4، Nuxt UI، TypeScript |
+| الخادم | FastAPI، SQLAlchemy 2، Alembic، Python 3.11+ |
+| القاعدة | PostgreSQL 15 |
+| الدخول | JWT في كوكيز HttpOnly |
+| التشغيل | Docker Compose، وCaddy في ملف الإنتاج |
 
-Dental clinics around the world share the same fundamental needs: managing patients, scheduling appointments, tracking treatments, and running their practice efficiently. Yet the software landscape is fragmented into dozens of localized, closed-source solutions that lock clinics into expensive contracts and outdated technology.
+## المتطلبات
 
-**We believe it's time for a change.**
+- Docker وDocker Compose
+- لمن يبني الواجهة على المضيف: Node.js المتوافق مع `frontend/package.json` (`^20.19.0` أو `>=22.12.0`)
+- لمن يشغّل الخادم على المضيف: Python 3.11+ داخل بيئة افتراضية، وPostgreSQL يعمل
 
-DentalPin is built on a simple premise: **one open platform for dental clinics everywhere**. Not another regional solution, but a global foundation that any clinic can adopt, any developer can extend, and any community can localize.
-
-### Why now?
-
-AI has fundamentally changed what small teams can build. Features that once required large development departments can now be implemented in days. This is our window to create the source-available dental software (BSL 1.1, converting to Apache 2.0 four years after publication) that should have existed years ago—before clinics got locked into legacy systems they can't escape.
-
-### Our principles
-
-- **Source-Available (BSL 1.1)** — Your clinic data belongs to you. Your software should too.
-- **Modular** — Start simple, add what you need. Don't pay for features you'll never use.
-- **Global by Design** — Built for localization from day one. Same core, any language, any country.
-- **API-First** — Every feature is an API. Integrate with anything, automate everything.
-- **AI-Ready** — Structured for the AI era. Ready for intelligent scheduling, clinical decision support, and workflow automation.
-
-### The vision
-
-We're not just building software—we're building the foundation for an ecosystem. A platform where developers contribute modules, clinics share improvements, and the entire dental community benefits from collective innovation.
-
-Clinics deserve better than closed, expensive software from the last decade. DentalPin is the open alternative.
-
-## ✨ AI Copilot
-
-DentalPin ships with a built-in **agentic AI assistant** that turns the whole clinic into something you can simply talk to. Ask it to find a patient, free up a slot, chase an unanswered budget, or brief you on the day ahead — in plain Spanish or English — and it acts on your real data.
-
-![AI Copilot](docs/screenshots/ia.png)
-
-This isn't a chatbot bolted on top. The Copilot is a true agent that **plans and executes multi-step tasks** by calling the same operations the UI does, across patients, schedule, recalls, budgets, payments, and reports.
-
-- **It does, not just answers.** The agent runs real tools — search patients, book or reschedule appointments, record a payment, pull this month's collections — and chains them to complete a task end to end.
-- **It can never overstep your role.** Every tool call is re-checked against the calling user's RBAC permissions at the execution chokepoint. The Copilot can see and do *exactly* what that user could do through the UI — nothing more, scoped to their clinic.
-- **Your data is protected.** PHI is redacted before anything leaves for the LLM provider: patient names, phones, emails, and IDs are swapped for deterministic tokens, and free-text clinical tools are excluded from the cloud path entirely. Redaction is on by default.
-- **Writes ask first.** Any action that changes data (booking, payments, edits) pauses mid-conversation for your explicit confirmation before it runs.
-- **Guided workflows.** Ready-made playbooks — *Daily briefing*, *Prepare a visit*, *Fill a gap*, *Due recalls*, *Unanswered budgets* — kick off common multi-step jobs in one tap.
-- **Proactive briefings.** Opt in to a deterministic morning digest emailed to your team, summarizing the day's schedule, due recalls, and open budgets — no LLM, no PHI off-site.
-- **Modular by design.** The Copilot consumes tools published by each module through a shared registry; every module contributes its own capabilities, so the agent grows automatically as new modules are installed.
-
-Vendor-agnostic under the hood (an LLM-provider abstraction), with provider, model, and per-clinic token budgets configurable per deployment. Architecture: [docs/technical/copilot-agentic-architecture.md](docs/technical/copilot-agentic-architecture.md).
-
-## Website
-
-Visit [**dentalpin.com**](https://www.dentalpin.com) for product info, features, and commercial details.
-
-## Community
-
-Join our [**Telegram channel**](https://t.me/dentalpin) for support, installation help, and questions.
-
-## Screenshots
-
-### Dashboard
-![Dashboard](docs/screenshots/home.png)
-
-### Patient Management
-![Patients](docs/screenshots/patients.png)
-
-### Weekly Schedule
-![Weekly Schedule](docs/screenshots/schedule-week.png)
-
-### Kanban Schedule
-![Kanban Schedule](docs/screenshots/schedule-canban.png)
-
-### Payments Chart
-![Payments Chart](docs/screenshots/payments-chart.png)
-
-### Settings
-![Settings](docs/screenshots/settings.png)
-
-## Install
-
-Prebuilt images, no clone, no build. On any server with Docker:
+## التطوير المحلي
 
 ```bash
-curl -O https://raw.githubusercontent.com/dentalpin/dentalpin/main/docker-compose.prod.yml
-curl -O https://raw.githubusercontent.com/dentalpin/dentalpin/main/Caddyfile
-curl -o .env https://raw.githubusercontent.com/dentalpin/dentalpin/main/.env.prod.example
-
-# Set PUBLIC_URL, POSTGRES_PASSWORD and SECRET_KEY in .env, then:
-# BUDGET_PUBLIC_SECRET_KEY: openssl rand -hex 32
-# AGENDA_PUBLIC_SECRET_KEY: openssl rand -hex 32
-docker compose -f docker-compose.prod.yml up -d
+cp .env.example .env
+# عيّن POSTGRES_PASSWORD وSECRET_KEY في .env قبل الإقلاع
+docker compose up -d --build
 ```
 
-Point a domain at the server, set `PUBLIC_URL=https://your-domain`, and TLS is
-provisioned on first boot — Caddy fronts both services on a single origin, so
-there is no CORS and no certificate to renew. Set `SEED_ON_STARTUP=1` to load
-the demo clinic and look around before going live.
+الواجهة على المنفذ الذي يحدده `FRONTEND_PORT` (الافتراضي 3000). الواجهة البرمجية على `BACKEND_PORT` (الافتراضي 8000). الصحة: `GET /health` على منفذ الخادم. جذر الخادم ليس صفحة تطبيق.
 
-Images: [`dentalpin-backend`](https://github.com/dentalpin/dentalpin/pkgs/container/dentalpin-backend) ·
-[`dentalpin-frontend`](https://github.com/dentalpin/dentalpin/pkgs/container/dentalpin-frontend)
-
-## Quick Start (development)
-
-Builds from source with hot reload:
+بعد أول إقلاع بلا مستخدمين تُحوَّل `/` إلى `/setup`. بيانات العرض الاختيارية:
 
 ```bash
-# Start services
-docker-compose up -d
-
-# Seed demo data (English by default)
 ./scripts/seed-demo.sh
-
-# Or seed in Spanish
-./scripts/seed-demo.sh --lang es
-
-# India GST demo clinic (Tamil UI, or English UI with --country in)
-./scripts/seed-demo.sh --lang ta
-
-# India GST demo clinic in Hyderabad, Telangana (Telugu UI)
-./scripts/seed-demo.sh --lang te
-
-# India GST demo clinic in New Delhi (Hindi UI)
-./scripts/seed-demo.sh --lang hi
 ```
 
-Open http://localhost:3000
+دخول العرض بعد البذر: `admin@demo.clinic` / `demo1234`. أعد القاعدة ثم البذر بـ `./scripts/reset-db.sh` ثم `./scripts/seed-demo.sh`.
 
-### Demo Credentials
+## متغيرات البيئة
 
-All users have password: `demo1234`
+انسخ الأسماء من `.env.example` و`.env.prod.example`. لا تُودع `.env` ولا تُلصق القيم في التذاكر.
 
-| Email | Role | Name (EN) | Name (ES) |
-|-------|------|-----------|-----------|
-| admin@demo.clinic | admin | Admin Demo | Admin Demo |
-| dentist@demo.clinic | dentist | Dr. Sarah Johnson | Dra. María García López |
-| hygienist@demo.clinic | hygienist | Michael Williams | Carlos López Martínez |
-| assistant@demo.clinic | assistant | Emily Davis | Ana Martínez Ruiz |
-| receptionist@demo.clinic | receptionist | Jessica Brown | Laura Sánchez Pérez |
+| الاسم | الدور |
+| --- | --- |
+| `POSTGRES_PASSWORD` | كلمة سر قاعدة البيانات. مطلوبة |
+| `POSTGRES_USER` `POSTGRES_DB` | المستخدم واسم القاعدة. الافتراضي `dental` و`dental_clinic` |
+| `DATABASE_URL` | سلسلة الاتصال التي يقرأها الخادم |
+| `SECRET_KEY` | توقيع الجلسات وحقول مشفّرة. مطلوبة، وطولها 32 محرفًا على الأقل |
+| `ALLOWED_ORIGINS` | أصل الواجهة المسموح له بالكوكيز |
+| `API_BASE_URL` | عنوان الخادم الذي يستدعيه المتصفح |
+| `FRONTEND_PORT` `BACKEND_PORT` | منافذ المضيف فقط. الحاوية تبقى على 3000 و8000 |
+| `NUXT_PUBLIC_DOCS_URL` | إن بقي فارغًا يختفي رابط المساعدة |
+| `EMAIL_FROM_NAME` `EMAIL_FROM_ADDRESS` | اسم المرسل وعنوانه. العنوان الافتراضي في الإعدادات ما زال نطاقًا لا تملكه هذه النسخة |
+| `SENTRY_DSN` | اختياري. التتبع لا يعمل إلا عند تعيينه |
 
-See [docs/user-manual/en/demo.md](docs/user-manual/en/demo.md) for full details on demo data.
+داخل Docker، طلبات الخادم من الواجهة تذهب إلى `http://backend:8000` ولا تستخدم منفذ المضيف.
 
-## Tech Stack
+## Docker
 
-| Layer | Technology |
-|-------|-----------|
-| Backend | FastAPI (Python 3.11+) |
-| Frontend | Nuxt 4 + Nuxt UI |
-| Database | PostgreSQL 15 |
-| Auth | JWT with refresh tokens |
-
-## Features
-
-### AI Copilot
-- **Agentic Assistant** — Conversational agent that plans and executes multi-step tasks across patients, schedule, recalls, budgets, payments, and reports by calling real operations
-- **RBAC Parity** — Every action re-checked against the user's permissions; the agent can only do what that user could through the UI, scoped to their clinic
-- **PHI Redaction** — Patient identifiers tokenized before reaching the LLM; free-text clinical data stays off the cloud path. On by default
-- **Confirmed Writes** — Data-changing actions pause for explicit user confirmation mid-conversation
-- **Workflows & Digest** — One-tap playbooks (daily briefing, prepare a visit, fill a gap) plus an opt-in proactive morning email digest
-- **Multilingual & Vendor-Agnostic** — Talks to you in the language of your UI; configurable LLM provider, model, and per-clinic token budget
-
-### Clinical Management
-- **Patient Records** — Complete patient profiles with personal data, contact info, medical history, and notes
-- **Dental Chart (Odontogram)** — Interactive tooth diagram with treatment tracking per tooth/surface
-- **Appointment Calendar** — Weekly and daily views with drag & drop, professional columns, conflict detection
-- **Treatment Catalog** — Customizable catalog with codes, prices, VAT types, and categories
-
-### Financial Management
-- **Budgets/Estimates** — Create treatment budgets, track approval workflow (draft → pending → approved/rejected), patient signature capture, PDF generation
-- **Invoices** — Generate invoices from budgets or standalone, automatic numbering, multiple payment methods, PDF export
-- **Payments** — Track partial payments, payment history, balance calculation
-
-### Practice Management
-- **Role-based Access Control** — Five roles (admin, dentist, hygienist, assistant, receptionist) with granular permissions
-- **Cabinet/Room Management** — Define treatment rooms with schedules and colors
-- **Professional Management** — Assign appointments to specific dentists/hygienists
-
-### User Experience
-- **Visual Selectors** — Smart dropdowns showing recent patients and popular treatments
-- **Twelve-Language Interface** — English, Spanish, French, Portuguese (Portugal + Brazilian overlay), Tamil, Telugu, Hindi, German, Hungarian, Polish, Italian and Arabic — core app and every module
-- **Dark Mode** — System-aware theme switching
-- **Responsive Design** — Works on desktop and tablet
-
-### Technical Features
-- **Modular Architecture** — Plugin-based system for easy extensibility
-- **Event Bus** — Inter-module communication for notifications and integrations
-- **REST API** — Complete API with OpenAPI documentation
-- **Real-time Updates** — Reactive UI with optimistic updates
-
-## Languages
-
-The interface ships in **twelve languages** — English, Español, Français, Português (Portugal and Brazilian),
-தமிழ் (Tamil), తెలుగు (Telugu), हिन्दी (Hindi), Deutsch, Magyar, Polski, Italiano and العربية (Arabic) — covering the core app **and
-every module layer**, with a CI-enforced key-parity test so locales can't silently
-drift. Polish uses its full three-form plural rules.
-
-Patient-facing communications (email templates, PDFs) currently render in
-every UI language, plus
-`pt-BR` as an overlay that only ships the templates whose wording differs from `pt`;
-each clinic picks its communication language independently of the staff UI language.
-
-Want your language? Adding one is a translation-only contribution — see the
-[i18n issues](https://github.com/dentalpin/dentalpin/issues?q=label%3Ai18n) or
-open a new one.
-
-## Development
-
-### Prerequisites
-
-- Docker and Docker Compose (4GB RAM is enough for the dev stack; building
-  the production frontend image from `Dockerfile.prod` needs 6GB+ — see the
-  `NODE_OPTIONS` note there)
-- Python 3.11+ (for local backend development)
-- Node.js 18+ (for local frontend development)
-
-### Running locally
+التطوير والبناء المحلي:
 
 ```bash
-# Start all services
-docker-compose up
-
-# Or run backend separately
-cd backend
-pip install -e ".[dev]"
-uvicorn app.main:app --reload
-
-# Or run frontend separately
-cd frontend
-npm install
-npm run dev
+docker compose up -d --build
+docker compose exec backend python -m app.cli db upgrade
 ```
 
-### Database Management
+الإنتاج يستخدم `docker-compose.prod.yml` و`Caddyfile`. الملف ما زال يسحب صور `ghcr.io/dentalpin/dentalpin-backend` و`ghcr.io/dentalpin/dentalpin-frontend`. هذا اسم سجل المنبع. لم يُغيّر في هذا التنظيف حتى لا يتبدل مسار النشر القائم. قبل استخدامه على نطاق حقيقي راجع `PUBLIC_URL` و`POSTGRES_PASSWORD` و`SECRET_KEY`، ولا تفترض أن سجل المنبع يخدم هذه النسخة.
+
+أمر الفحص بلا تشغيل:
 
 ```bash
-# Reset database and run migrations
-./scripts/reset-db.sh
-
-# Seed demo data (English - default)
-./scripts/seed-demo.sh
-
-# Seed demo data (Spanish)
-./scripts/seed-demo.sh --lang es
-
-# Full setup (reset + seed in one command)
-./scripts/setup-demo.sh
+docker compose config
+docker compose -f docker-compose.prod.yml config
 ```
 
-### Running tests
+## الترحيل والنسخ الاحتياطي
+
+عند الإقلاع يشغّل `backend/docker-entrypoint.sh` الأمر `python -m app.cli db upgrade` ما لم يُضبط `RUN_MIGRATIONS=0`.
 
 ```bash
-# Backend unit + integration (in Docker)
-docker-compose exec backend python -m pytest -v
-
-# Slow Alembic round-trip (opt-in, see docs/technical/creating-modules.md)
-docker-compose exec backend python -m pytest -v -m alembic_roundtrip
-
-# Frontend unit (vitest)
-cd frontend
-npm run test
+docker compose exec -T backend python -m app.cli db backup
 ```
 
-**Browser E2E (Playwright)** lives in `frontend/tests/e2e/` and drives
-the full stack at `localhost:3000` → `:8000`. Runs on the host because
-the Alpine frontend container can't launch Chromium.
+ينتج تفريغ القاعدة وأرشيف التخزين تحت `/app/storage/backups`. الاستعادة والمخاطر (ومنها أن `SECRET_KEY` الأصلي لازم لفك الحقول المشفّرة) في `docs/workflows/backup-restore.md`.
+
+## الفحص والبناء
 
 ```bash
-# One-time setup
-(cd frontend && npm install && npx playwright install chromium)
-
-# Make sure the stack is up + seeded first
-docker-compose up -d
-./scripts/seed-demo.sh
-
-# Full E2E suite (nav + RBAC + patient detail smoke)
-./scripts/e2e.sh
-
-# Single file
-./scripts/e2e.sh rbac
-
-# Interactive UI
-./scripts/e2e.sh --ui
+cd backend && ruff check . && ruff format --check .
+docker compose exec backend python -m pytest -q
+cd frontend && npm run lint
+cd frontend && npm run typecheck:layers
+cd frontend && npm test
+cd frontend && npm run build
 ```
 
-Full runbook + fixture reference: [docs/technical/e2e-testing.md](docs/technical/e2e-testing.md).
+`typecheck:layers` يعيد كتابة `frontend/modules.json` ثم يسترجعه بـ git. لا تُودع النسخة المؤقتة.
 
-## Architecture
+## العربية والاتجاه
 
-DentalPin uses a modular plugin architecture. Each feature is a self-contained module that:
-- Declares its SQLAlchemy models
-- Provides a FastAPI router
-- Can subscribe to events from other modules
+اللغة `ar` هي الوحيدة ذات `dir: rtl` في `frontend/nuxt.config.ts`. الافتراضي والاحتياط ما زالا `en`. كوكي اللغة `dentalpin_locale` ومفتاح التخزين `dentalpin:locale` لا يُعاد تسميتهما.
 
-See [ADR 0001 — modular plugin architecture](docs/adr/0001-modular-plugin-architecture.md) and [docs/technical/creating-modules.md](docs/technical/creating-modules.md) for details.
+الخط الأساسي Cairo، ثم Inter. المسافات المنطقية (`ms`، `me`، `start`، `end`) هي القاعدة. درج اللغة العربية يفتح من اليمين. محاذاة خلايا الجداول `start`.
 
-## License
+دليل المستخدم المولَّد للبوابة ما زال `docs/user-manual/en` و`docs/user-manual/es` لأن فحص التغطية يثبت هاتين المحليتين. لا يوجد مجلد دليل عربي.
 
-Business Source License 1.1 (BSL 1.1)
+## العلامة
 
-**Additional Use Grant:** You may use DentalPin in production, as long as you do not offer it as a commercial SaaS for dental clinic management.
+عدّل الاسم في مكانين معًا:
 
-**Change Date:** 4 years from release
+- `frontend/app/config/brand.ts` (`nameAr`، `nameLatin`)
+- `backend/app/core/branding.py`
 
-**Change License:** Apache 2.0
+ثم طابق المفتاح `app.name` في ملفات `frontend/i18n/locales`. الشعار والرمز في `frontend/public/logo-icon.svg` و`favicon.svg` و`logo-mark.svg` و`logo-horizontal.svg`.
 
-See [LICENSE](LICENSE) for full terms.
+`supportUrl` يبقى فارغًا إلى أن يُوفَّر عنوان حقيقي. لا يُختلق بريد دعم ولا نطاق إنتاج.
 
-## Contributing
+سطر الإسناد في الواجهة يذكر DentalPin وDentared ورخصة BSL 1.1. هذا الإسناد يبقى.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+## قيود وأمن
 
----
+- لا إعداد مالي سوري جاهز، ولا وحدة فوترة سورية.
+- بعض وحدات الامتثال القُطري ما زالت تسمي النظام «DentalPin» في نصوص قانونية. لا تُستبدل تلك النصوص في تنظيف الملفات.
+- عنوان البريد الافتراضي ليس نطاق هذه النسخة. عيّن `EMAIL_FROM_ADDRESS` قبل أي إرسال حقيقي.
+- `SECRET_KEY` وكلمة سر القاعدة لا تُشاركان. غيّرهما عن أي مثال.
+- الصلاحيات تُفحص على الخادم لكل مسار. المساعد لا يتجاوز صلاحية المستخدم الذي يستدعيه.
+- ملفات المرضى في حجم التخزين، والجداول في PostgreSQL. النسخ من أحدهما وحده لا يكفي.
+- لا تُنشر هذه النسخة كخدمة استضافة تجارية لإدارة عيادات إن كان ذلك يخالف منحة الاستخدام الإضافية في `LICENSE`. هذا وصف للقيد المكتوب، وليس فتوى بأن استخدامًا بعينه مسموح.
 
-Backed by [Dentaltix](https://www.dentaltix.com)
+## الترخيص
+
+العمل الأصلي DentalPin مرخّص بـ Business Source License 1.1. النص الكامل في `LICENSE`، بما فيه منحة الاستخدام الإضافية وواجب عرض الرخصة. لا تُحذف شروطه ولا تُعاد صياغتها هنا.
+
+`frontend/LICENSE` إشعار قالب واجهة (MIT، Nuxt UI Templates). أي الرخصتين تحكم الواجهة الحالية لم يُحسم. الملف يبقى.
+
+`backend/app/modules/imaging_ai/NOTICE.md` إسناد لأوزان ونماذج طرف ثالث. يبقى.
+
+جرد أوسع، بلا حكم قانوني نهائي، في `docs/LICENSING_AUDIT.md`.

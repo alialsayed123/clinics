@@ -87,7 +87,7 @@ Reference material:
 | Operational runbook / end-to-end workflow | `docs/workflows/` |
 | Auto-generated catalog | `docs/` root, suffix `-catalog.md` |
 
-**Only these files live at `docs/` root:** `README.md` (taxonomy index), `glossary.md`, `events-catalog.md`, `modules-catalog.md`. Anything else fails CI.
+**Only these files live at `docs/` root:** `README.md` (taxonomy index), `glossary.md`, `events-catalog.md`, `modules-catalog.md`, plus the audit records `LICENSING_AUDIT.md` and `REPOSITORY_CLEANUP_PLAN.md`. Anything else fails CI.
 
 Decision tree + folder descriptions: [`docs/README.md`](./docs/README.md).
 

@@ -5,10 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Installation trouble is usually faster to sort out in
-        [Q&A](https://github.com/dentalpin/dentalpin/discussions/categories/q-a)
-        or on [Telegram](https://t.me/dentalpin). Use this form when the
-        software itself misbehaves.
+        استخدم هذا النموذج عندما يخطئ البرنامج نفسه. لا تضع بيانات مرضى
+        أو أسرارًا أو قيم متغيرات البيئة.
 
   - type: textarea
     id: what

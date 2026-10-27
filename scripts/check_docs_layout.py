@@ -41,6 +41,10 @@ ROOT_FILES_ALLOWED: frozenset[str] = frozenset(
         "glossary.md",
         "events-catalog.md",
         "modules-catalog.md",
+        # Phase-1 audit records. Kept at docs root because that path was
+        # the requested location; they are not a pattern for new files.
+        "LICENSING_AUDIT.md",
+        "REPOSITORY_CLEANUP_PLAN.md",
     }
 )
 

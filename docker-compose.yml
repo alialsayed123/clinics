@@ -50,7 +50,8 @@ services:
       # provider default (http://ollama:11434).
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
     ports:
-      - "8000:8000"
+      # Host port only. Override with BACKEND_PORT in .env when 8000 is taken.
+      - "${BACKEND_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -99,7 +100,8 @@ services:
       # full-page reloads abort Playwright navigation (#260).
       NUXT_DEVTOOLS: ${NUXT_DEVTOOLS:-true}
     ports:
-      - "3000:3000"
+      # Host port only. Override with FRONTEND_PORT in .env when 3000 is taken.
+      - "${FRONTEND_PORT:-3000}:3000"
     depends_on:
       backend:
         condition: service_started

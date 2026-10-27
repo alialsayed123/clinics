@@ -34,7 +34,7 @@ The MVP is "Agenda + Pacientes" with full modular architecture:
 ├── README.md
 ├── LICENSE (BSL 1.1)
 ├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
+├── SECURITY.md
 ├── docker-compose.yml
 ├── .github/
 │   └── workflows/ci.yml
@@ -888,7 +888,7 @@ Login: admin@demo.clinic / demo1234
 
 - **LICENSE:** BSL 1.1 with use limitation clause
 - **CONTRIBUTING.md:** How to contribute
-- **CODE_OF_CONDUCT.md:** Contributor Covenant v2.1
+- **SECURITY.md:** how to report a vulnerability for this deployment. No separate code-of-conduct file.
 
 **Day 7 Verification:**
 - Push to GitHub → CI runs green

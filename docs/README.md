@@ -24,6 +24,8 @@ Index for `/docs`. Pick a folder by **type** of doc, never drop new files at thi
 | `glossary.md` | Bilingual ES↔EN domain terms. |
 | `events-catalog.md` | Auto-generated event catalog. Do not edit. |
 | `modules-catalog.md` | Auto-generated module catalog. Do not edit. |
+| `LICENSING_AUDIT.md` | Point-in-time licensing audit. Not a pattern for new files. |
+| `REPOSITORY_CLEANUP_PLAN.md` | Point-in-time cleanup classification. Not a pattern for new files. |
 
 Adding any other `.md` at this root is a CI failure (see `scripts/check_docs_layout.py`).
 
