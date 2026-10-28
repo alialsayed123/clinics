@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 from uuid import UUID
 
 from app.core.auth.models import Clinic
+from app.core.branding import PRODUCT_NAME_LATIN
 from app.modules.payment_gateways.adapters import (
     GatewayCheckoutResult,
     GatewayConfirmation,
@@ -81,7 +82,7 @@ class RazorpayAdapter:
     ) -> GatewayCheckoutResult:
         key_id, key_secret = await self._credentials(db, request.clinic_id)
         clinic = await db.get(Clinic, request.clinic_id)
-        clinic_name = (clinic.name if clinic else None) or "DentalPin"
+        clinic_name = (clinic.name if clinic else None) or PRODUCT_NAME_LATIN
         reference_id = str(request.id)
 
         if request.requested_method in ("upi", "card"):

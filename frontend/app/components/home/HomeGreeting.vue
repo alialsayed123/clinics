@@ -53,6 +53,7 @@ const canWritePatients = computed(() => can(PERMISSIONS.patients.write))
   <PageHeader
     :title="title"
     :subtitle="formattedDate"
+    size="hero"
   >
     <template #actions>
       <UButton

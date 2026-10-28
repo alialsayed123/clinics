@@ -28,10 +28,12 @@ one click reaches the detail.
 
 ## Layout
 
-- **Sticky header** — avatar, name, age, ID, contact, critical
-  allergy chips (allergy, pregnancy, anticoagulant…) and *Edit* +
-  *Actions ▾* buttons (Appointment, Collect, Note, Archive). Stays
-  visible while scrolling and across tabs.
+- **Sticky header** — solid surface. The back icon points along the
+  reading direction. The first row keeps avatar, name, age, ID,
+  contact targets, and *Edit* + *Actions ▾* (Appointment, Collect,
+  Note, Archive). Critical allergy chips wrap on a second row at
+  every width, including a phone. The header stays visible while
+  scrolling and across tabs.
 - **Summary (dashboard)** — smart-cards contributed by each owning
   module via the `patient.summary.cards` slot:
   - **Active plan** *(treatment_plan)* — title, progress bar, n/m
@@ -55,9 +57,9 @@ one click reaches the detail.
   Clinical and Administration the sub-nav is a pill-bar exposing all
   modes upfront (Diagnosis · Plans · Appointments · History /
   Budgets · Billing · Payments · Documents).
-- **Mobile** — header condenses, cards stack to a single column and
-  a sticky bottom bar surfaces the three core actions
-  (Appointment · Collect · Note).
+- **Mobile** — the name truncates instead of widening the page, cards
+  stack to a single column, and a solid bottom bar surfaces the three
+  core actions (Appointment · Collect · Note) at a 44px target.
 
 ## Editing identity
 
@@ -85,9 +87,11 @@ one click reaches the detail.
 
 ## Payments tab — "Pending to charge"
 
-The **Administration → Payments** tab shows the patient ledger
-(total paid, debt, on-account balance) and, when there is real debt,
-a **Pending to charge** card at the top.
+The **Administration → Payments** tab shows the patient ledger as
+three labeled balances (total paid, clinic receivable, on account),
+then patient credit, treatment performed, and the last payment at
+every width. **Record payment** sits in the ledger heading. When
+there is real debt, a **Pending to charge** card stays at the top.
 
 - The card lists the recently completed sessions that net payments
   haven't covered yet (FIFO).

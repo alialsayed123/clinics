@@ -1,8 +1,8 @@
-# DentalPin Design System
+# Design system
 
-This document is the **single source of truth** for visual design in DentalPin. It defines tokens, components and patterns that any contributor (human or agent) must follow when adding or modifying UI.
+This document is the **single source of truth** for visual design. It defines tokens, components and patterns that any contributor (human or agent) must follow when adding or modifying UI.
 
-DentalPin is clinical software used by dentists, hygienists, assistants and receptionists for **8+ hour shifts**. The design system optimises for **calm, legibility and clinical safety** in that order. Aesthetics serve those goals — they never override them.
+The product is clinical software used by dentists, hygienists, assistants and receptionists for **8+ hour shifts**. The design system optimises for **calm, legibility and clinical safety** in that order. Aesthetics serve those goals — they never override them. The visible name is the temporary identity in `frontend/app/config/brand.ts`.
 
 > **Companion docs**
 > - Implementation plan: `docs/technical/ui-redesign-calm.md`
@@ -45,7 +45,16 @@ All colours are exposed as CSS custom properties on `:root` (light) and `.dark` 
 | `--color-text-muted` | `#3E5670` | Secondary text, descriptions |
 | `--color-text-subtle` | `#4A6278` | Placeholders, metadata |
 | `--color-text-disabled` | `#8AA0B0` | Disabled states |
-| `--color-nav` | `#16324F` | Application shell |
+| `--color-nav` | `#16324F` | Sidebar and drawer surface |
+| `--color-nav-text` | `#F3F7F8` | Shell text and focus ring |
+| `--color-nav-muted` | `#C5D5E0` | Inactive shell links |
+| `--color-nav-disabled` | `rgba(243,247,248,0.38)` | Disabled shell controls |
+| `--color-nav-hover` | `rgba(243,247,248,0.08)` | Shell hover wash |
+| `--color-nav-border` | `rgba(243,247,248,0.12)` | Shell dividers |
+| `--color-nav-active` | `rgba(45,212,191,0.16)` | Active shell row wash |
+| `--color-nav-active-text` | `#F3F7F8` | Active shell label |
+| `--color-nav-indicator` | `#2DD4BF` | Active rail and icon |
+| `--color-accent` | `#D9A441` | 2 px shell mark only |
 | `--color-primary` | `#0F766E` | Primary actions |
 
 ### 2.2 Surfaces and text — Dark mode
@@ -65,7 +74,10 @@ Surfaces get **lighter as elevation increases**. The palette stays in the navy f
 | `--color-text-muted` | `#C5D5E0` | Secondary |
 | `--color-text-subtle` | `#8AA4B8` | Placeholder |
 | `--color-text-disabled` | `#5C7388` | Disabled |
-| `--color-nav` | `#0E2438` | Application shell |
+| `--color-nav` | `#0E2438` | Sidebar and drawer surface |
+| `--color-nav-active` | `rgba(94,234,212,0.16)` | Active shell row wash |
+| `--color-nav-indicator` | `#5EEAD4` | Active rail and icon |
+| `--color-accent` | `#E2B65A` | 2 px shell mark only |
 | `--color-primary` | `#5EEAD4` | Primary on dark surfaces |
 
 ### 2.3 Primary
@@ -79,7 +91,9 @@ Custom `clinic` ramp in `main.css`. Light mode uses `#0F766E` (about 5.5:1 with 
 | `--color-primary-soft` | `#CCFBF1` | `rgba(45,212,191,0.14)` | Highlight backgrounds |
 | `--color-primary-soft-text` | `#0F766E` | `#99F6E4` | Text on `--color-primary-soft` |
 
-The shell active item uses `--color-nav-active` (`#0F766E`) with `#F3F7F8` text in both modes, so the active row does not depend on the lighter dark-mode primary.
+Navy (`--color-nav`) is the navigation structure. Teal (`--color-primary`, `#0F766E`) is for primary actions on light surfaces. The shell does not fill the active row with that teal: `#0F766E` on `#16324F` is about 2.3:1, under the 3:1 non-text floor. The active row uses `--color-nav-active` as a wash, `--color-nav-active-text` for the label, and `--color-nav-indicator` for the inline-start rail and icon.
+
+`--color-accent` (`#D9A441`, `#E2B65A` in dark mode) is a 2 px mark on the sidebar and mobile drawer only. It is not a status colour, not body text, and not a large fill. Success, warning, error, and info stay on their own tokens.
 
 ### 2.4 Semantic colours
 
@@ -225,7 +239,7 @@ Two global modes, persisted in `localStorage` as `ui:density = comfortable | com
 
 ## 6. Components
 
-Components in DentalPin are built on **Nuxt UI 4** (Radix Vue under the hood). Customisation happens centrally via `app.config.ts`, not per-call.
+Components are built on **Nuxt UI 4** (Radix Vue under the hood). Customisation happens centrally via `app.config.ts`, not per-call.
 
 ### 6.1 Buttons (`UButton`)
 
@@ -297,19 +311,22 @@ Permission-gated buttons follow the same defaults — gate with `v-if="can(PERMI
 
 ### 6.7 Navigation (sidebar in `layouts/default.vue`)
 
-- Background: `--color-surface-muted`.
-- No border-right (separation by colour, not by line).
-- Item: 8 / 12 px padding, `--radius-md`, `--text-ui`.
-- Hover item: `--color-surface`.
-- Active item: `--color-primary-soft` background, `--color-primary-soft-text` text and icon. **No fully saturated `bg-primary-500`** — too loud in long sessions.
-- Collapsed sidebar: 56 px width, only icons, tooltips on hover.
+- Background: `--color-nav`. A 2 px `--color-accent` edge sits on the top only.
+- Divider: `--color-nav-border` on the inline-end edge and above the account row.
+- Groups: section labels use `.shell-nav-section`. They are buttons, not links, and stay in the existing order.
+- Item: `.shell-nav-link`, 18 px icon, 40 px row in the sidebar and 44 px in the drawer. Inactive text is `--color-nav-muted`.
+- Hover: `--color-nav-hover`.
+- Active: `--color-nav-active` wash, `--color-nav-indicator` on the icon and the inline-start rail, `aria-current="page"`. No saturated teal fill.
+- Collapsed sidebar: 64 px, icons only. The row's accessible name and native tooltip are the link label.
+- Focus: 2 px `--color-nav-text` outline. Content pages keep `--color-primary` for focus on light surfaces.
 
 ### 6.8 Header (top bar)
 
-- Background: `--color-surface`.
-- Bottom border: `1px solid var(--color-border-subtle)`.
-- Height: 56 px.
-- Houses: sidebar toggle, clinic name, density toggle, colour-mode toggle, logout.
+- Background: solid `--color-surface`. No backdrop blur.
+- Bottom border: `1px solid var(--color-border-subtle)`. Shadow: `--shadow-xs`.
+- Height: 56 px, aligned with the sidebar brand row.
+- Order: navigation control, clinic name (truncates), then help, density, colour mode, and logout. Help and logout labels stay hidden below `lg`. Icon controls are at least 40 px.
+- The help panel opens from the inline end.
 
 ### 6.9 Empty states
 
@@ -322,7 +339,11 @@ Use the shared `EmptyState` component. Pattern:
 
 ### 6.10 Page header
 
-Use the shared `PageHeader` component with slots `title`, `subtitle`, `actions`, `tabs`. Standardises spacing and typography across all pages.
+Use the shared `PageHeader` component with slots `actions` and `tabs`. List pages use `text-h1`. The dashboard greeting passes `size="hero"` and uses `text-display`. Actions wrap instead of forcing a horizontal overflow.
+
+`DetailPageHeader` uses `text-h1` so long identifiers wrap. Its back icon follows the reading direction. `EntityActionBar` keeps one solid action and places the rest in soft buttons or the overflow menu. Destructive items stay in their own menu group and keep the caller's confirmation.
+
+The patient sticky header and its mobile action bar use a solid `--color-surface` with `shadow-token-xs`. Do not frost them with `backdrop-blur`. Back icons follow the reading direction (`arrow-right` when the locale is `ar`). Critical header alerts stay on their own wrapping row at every width.
 
 ---
 
@@ -465,7 +486,7 @@ Quick reference for AI contributors:
 - Destructive action button → `solid` variant in `--color-danger-accent`. This is the only place danger appears as a large fill.
 
 ### Typography choices
-- Page title → `--text-display` weight 700.
+- Dashboard greeting → `--text-display` weight 700. Other page titles → `--text-h1`.
 - Card header → `--text-h2` weight 600.
 - Table cell, list item → `--text-body` (14 px).
 - Long-form notes → `--text-body-prose` (15 px).

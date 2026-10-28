@@ -247,7 +247,7 @@ class CatalogItemMapper:
                     severity="info",
                     code=code,
                     message=(
-                        f"Catálogo Gesdén '{name}' enlazado a DentalPin id={effective_target_id}."
+                        f"Catálogo Gesdén '{name}' enlazado al catálogo id={effective_target_id}."
                     ),
                 )
             )

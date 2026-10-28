@@ -135,11 +135,14 @@ function isActive(to: string): boolean {
   <div class="min-h-screen flex bg-canvas">
     <!-- Desktop/tablet sidebar (hidden on mobile) -->
     <aside
-      class="hidden md:flex fixed inset-y-0 start-0 z-50 flex-col bg-[var(--color-nav)] text-[var(--color-nav-text)] border-e border-white/10 transition-[width] duration-150 ease-out"
+      class="hidden md:flex fixed inset-y-0 start-0 z-50 flex-col bg-[var(--color-nav)] text-[var(--color-nav-text)] border-t-2 border-t-[var(--color-accent)] border-e border-e-[var(--color-nav-border)] transition-[width] duration-150 ease-out"
       :class="isSidebarCollapsed ? 'w-16' : 'w-60'"
     >
       <!-- Logo -->
-      <div class="flex items-center h-14 px-4">
+      <div
+        class="flex items-center h-14"
+        :class="isSidebarCollapsed ? 'justify-center px-2' : 'px-4'"
+      >
         <NuxtLink
           to="/"
           class="flex items-center gap-2 overflow-hidden rounded-token-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)]"
@@ -180,7 +183,7 @@ function isActive(to: string): boolean {
             type="button"
             :aria-expanded="!collapsedSections[group.key]"
             :aria-controls="`nav-section-${group.key}`"
-            class="w-full flex items-center gap-2 px-3 py-3 text-caption text-[var(--color-nav-muted)] hover:text-[var(--color-nav-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)] rounded-token-md"
+            class="shell-nav-section w-full flex items-center gap-2 px-3 min-h-10 text-caption rounded-token-md"
             @click="toggleSection(group.key)"
           >
             <span
@@ -214,10 +217,13 @@ function isActive(to: string): boolean {
       </nav>
 
       <!-- User section -->
-      <div class="px-3 py-3 border-t border-white/10">
+      <div
+        class="border-t border-t-[var(--color-nav-border)]"
+        :class="isSidebarCollapsed ? 'px-2 py-2' : 'px-3 py-3'"
+      >
         <div
           v-if="auth.user.value"
-          class="flex items-center gap-3"
+          class="flex items-center gap-2"
           :class="isSidebarCollapsed ? 'flex-col' : ''"
         >
           <UAvatar
@@ -241,16 +247,12 @@ function isActive(to: string): boolean {
             :to="settingsItem.to"
             :title="settingsItem.label"
             :aria-label="settingsItem.label"
-            class="shrink-0 p-1.5 rounded-token-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)]"
-            :class="[
-              isActive(settingsItem.to)
-                ? 'bg-[var(--color-nav-active)] text-[var(--color-nav-active-text)]'
-                : 'text-[var(--color-nav-muted)] hover:bg-white/10 hover:text-[var(--color-nav-text)]'
-            ]"
+            class="shell-nav-link shrink-0 inline-flex items-center justify-center min-h-10 min-w-10 rounded-token-md transition-colors"
+            :aria-current="isActive(settingsItem.to) ? 'page' : undefined"
           >
             <UIcon
               :name="settingsItem.icon"
-              class="w-[18px] h-[18px]"
+              class="shell-nav-icon w-[18px] h-[18px]"
             />
           </NuxtLink>
         </div>
@@ -262,7 +264,7 @@ function isActive(to: string): boolean {
       v-model:open="mobileNavOpen"
       :side="drawerSide"
       :title="t('nav.menu')"
-      :ui="{ content: 'w-72 max-w-[85vw] bg-[var(--color-nav)] text-[var(--color-nav-text)]' }"
+      :ui="{ content: 'w-72 max-w-[85vw] bg-[var(--color-nav)] text-[var(--color-nav-text)] border-t-2 border-t-[var(--color-accent)]' }"
     >
       <template #content>
         <div class="flex flex-col h-full">
@@ -285,7 +287,7 @@ function isActive(to: string): boolean {
               color="neutral"
               size="sm"
               icon="i-lucide-x"
-              class="text-[var(--color-nav-text)] hover:bg-white/10"
+              class="min-h-10 min-w-10 justify-center text-[var(--color-nav-text)] hover:bg-[var(--color-nav-hover)]"
               :aria-label="t('nav.close')"
               @click="mobileNavOpen = false"
             />
@@ -312,7 +314,7 @@ function isActive(to: string): boolean {
                 type="button"
                 :aria-expanded="!collapsedSections[group.key]"
                 :aria-controls="`nav-section-m-${group.key}`"
-                class="w-full flex items-center gap-2 px-3 py-3 text-caption text-[var(--color-nav-muted)] hover:text-[var(--color-nav-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)] rounded-token-md"
+                class="shell-nav-section w-full flex items-center gap-2 px-3 min-h-10 text-caption rounded-token-md"
                 @click="toggleSection(group.key)"
               >
                 <span
@@ -347,7 +349,7 @@ function isActive(to: string): boolean {
           </nav>
 
           <!-- User section -->
-          <div class="px-3 py-3 border-t border-white/10">
+          <div class="px-3 py-3 border-t border-t-[var(--color-nav-border)]">
             <div
               v-if="auth.user.value"
               class="flex items-center gap-3"
@@ -370,16 +372,12 @@ function isActive(to: string): boolean {
                 :to="settingsItem.to"
                 :title="settingsItem.label"
                 :aria-label="settingsItem.label"
-                class="shrink-0 p-2 rounded-token-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-nav-text)]"
-                :class="[
-                  isActive(settingsItem.to)
-                    ? 'bg-[var(--color-nav-active)] text-[var(--color-nav-active-text)]'
-                    : 'text-[var(--color-nav-muted)] hover:bg-white/10 hover:text-[var(--color-nav-text)]'
-                ]"
+                class="shell-nav-link shrink-0 inline-flex items-center justify-center min-h-11 min-w-11 rounded-token-md transition-colors"
+                :aria-current="isActive(settingsItem.to) ? 'page' : undefined"
               >
                 <UIcon
                   :name="settingsItem.icon"
-                  class="w-5 h-5"
+                  class="shell-nav-icon w-[18px] h-[18px]"
                 />
               </NuxtLink>
             </div>
@@ -396,10 +394,10 @@ function isActive(to: string): boolean {
       <DemoBanner />
 
       <!-- Header -->
-      <header class="sticky top-0 z-40 flex items-center h-14 px-3 sm:px-4 bg-surface border-b border-subtle">
+      <header class="sticky top-0 z-40 flex items-center gap-1 h-14 px-2 sm:px-4 bg-surface border-b border-subtle shadow-token-xs min-w-0">
         <!-- Mobile hamburger -->
         <UButton
-          class="md:hidden"
+          class="md:hidden shrink-0 min-h-10 min-w-10 justify-center"
           variant="ghost"
           color="neutral"
           size="sm"
@@ -410,7 +408,7 @@ function isActive(to: string): boolean {
 
         <!-- Desktop sidebar toggle -->
         <UButton
-          class="hidden md:inline-flex"
+          class="hidden md:inline-flex shrink-0 min-h-10 min-w-10 justify-center"
           variant="ghost"
           color="neutral"
           size="sm"
@@ -421,34 +419,35 @@ function isActive(to: string): boolean {
 
         <!-- Clinic name — client-only to avoid SSR/CSR hydration text mismatch
              ("Clínica" placeholder vs loaded clinic name). -->
-        <ClientOnly>
-          <div class="ms-3 sm:ms-4 flex items-center gap-2 min-w-0">
-            <UIcon
-              name="i-lucide-building-2"
-              class="w-4 h-4 text-subtle shrink-0"
-            />
-            <span class="text-ui text-[var(--color-nav)] dark:text-[var(--color-text)] truncate">
-              {{ clinic.clinicName.value || t('nav.defaultClinicName') }}
+        <div class="flex items-center gap-2 min-w-0 flex-1 ms-1 sm:ms-2">
+          <ClientOnly>
+            <span class="flex items-center gap-2 min-w-0">
+              <UIcon
+                name="i-lucide-building-2"
+                class="w-4 h-4 text-subtle shrink-0"
+              />
+              <span class="text-ui text-[var(--color-nav)] dark:text-[var(--color-text)] truncate">
+                {{ clinic.clinicName.value || t('nav.defaultClinicName') }}
+              </span>
             </span>
-          </div>
-        </ClientOnly>
+          </ClientOnly>
+        </div>
 
-        <div class="flex-1" />
-
-        <!-- Right actions -->
-        <div class="flex items-center gap-1">
+        <!-- Account and view actions. Labels stay hidden until there is room. -->
+        <div class="flex items-center gap-1 shrink-0">
           <HelpButton />
           <DensityToggle />
-          <UColorModeButton />
+          <UColorModeButton class="min-h-10 min-w-10 justify-center" />
           <UButton
             variant="ghost"
             color="neutral"
             size="sm"
             icon="i-lucide-log-out"
+            class="min-h-10 min-w-10 justify-center"
             :aria-label="t('auth.logout')"
             @click="handleLogout"
           >
-            <span class="hidden sm:inline">{{ t('auth.logout') }}</span>
+            <span class="hidden lg:inline">{{ t('auth.logout') }}</span>
           </UButton>
         </div>
       </header>

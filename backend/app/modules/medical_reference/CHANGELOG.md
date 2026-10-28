@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Patient interaction flags in the header use a larger badge and truncate long titles so they stay inside the wrapping alerts row.
 - feat(i18n): Hindi (`hi`) locale for the module's frontend layer.
 - chore(#557): slot/settings permission gates now reference PERMISSIONS constants (no behavior change).
 

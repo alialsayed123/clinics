@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The module summary no longer names the upstream product. The author field stays an attribution.
 - The copilot introduces itself with the temporary product identity, and the morning digest falls back to that name when a clinic has no name.
 
 - fix(#723): the paginated list query now ends its `order_by` on the primary key. Rows that tied on the sort column (same date, name or timestamp) were cut from different orderings on each page, so some appeared twice and others on no page.

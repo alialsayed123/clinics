@@ -59,7 +59,7 @@ function formatDate(iso: string): string {
     class="border border-warning-accent/40"
   >
     <template #header>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
         <UIcon
           name="i-lucide-alert-circle"
           class="w-5 h-5 text-warning-accent"
@@ -85,17 +85,17 @@ function formatDate(iso: string): string {
         <li
           v-for="charge in visibleCharges"
           :key="charge.entry_id"
-          class="flex items-center gap-2"
+          class="flex flex-wrap items-baseline gap-x-2 gap-y-1 min-w-0"
         >
           <UIcon
             name="i-lucide-circle-dot"
-            class="w-3 h-3 text-warning-accent shrink-0"
+            class="w-3.5 h-3.5 text-warning-accent shrink-0"
           />
-          <span class="flex-1 min-w-0 truncate">
+          <span class="min-w-0 flex-1 basis-40">
             {{ charge.description || t('payments.pendingCharges.unnamedSession') }}
           </span>
-          <span class="text-muted text-xs shrink-0">{{ formatDate(charge.occurred_at) }}</span>
-          <span class="font-medium tnum shrink-0">{{ formatCurrency(Number(charge.amount)) }}</span>
+          <span class="text-muted text-caption shrink-0">{{ formatDate(charge.occurred_at) }}</span>
+          <span class="font-medium tnum shrink-0 ms-auto">{{ formatCurrency(Number(charge.amount)) }}</span>
         </li>
       </ul>
 

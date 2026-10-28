@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Recall reminder context uses the temporary product name when the clinic row is missing.
 - test(#552): branch-scoped uninstall round-trip test (heads, branch downgrade, reinstall).
 
 - `due_month` humanization fixed: the event payload carries the full

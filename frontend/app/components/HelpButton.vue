@@ -13,7 +13,8 @@
  */
 import { ref } from 'vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const helpSide = computed(() => (locale.value === 'ar' ? 'left' : 'right'))
 const { helpUrl, fullManualUrl, isAvailable } = useHelp()
 
 const open = ref(false)
@@ -45,15 +46,16 @@ function handleOpen(value: boolean) {
     color="neutral"
     size="sm"
     icon="i-lucide-circle-help"
+    class="min-h-10 min-w-10 justify-center"
     :aria-label="t('help.openHelp', 'Open help')"
     @click="handleOpen(true)"
   >
-    <span class="hidden sm:inline">{{ t('help.label', 'Help') }}</span>
+    <span class="hidden lg:inline">{{ t('help.label', 'Help') }}</span>
   </UButton>
 
   <USlideover
     :open="open"
-    side="right"
+    :side="helpSide"
     :title="t('help.drawerTitle', 'Help for this page')"
     :ui="{ content: 'w-[480px] max-w-[95vw] bg-surface' }"
     @update:open="handleOpen"

@@ -28,10 +28,12 @@ también deep-links — un click llega al detalle.
 
 ## Diseño
 
-- **Cabecera sticky** — avatar, nombre, edad, DNI, contacto, chips de
-  alergias críticas (alergia, embarazo, anticoagulante…) y botones
-  *Editar* + *Acciones ▾* (Cita, Cobrar, Nota, Archivar).
-  Permanece visible al hacer scroll y entre pestañas.
+- **Cabecera sticky** — superficie sólida. El icono de volver sigue
+  el sentido de lectura. La primera fila conserva avatar, nombre,
+  edad, DNI, contacto y *Editar* + *Acciones ▾* (Cita, Cobrar, Nota,
+  Archivar). Las alergias críticas pasan a una segunda fila que se
+  ajusta en cualquier ancho, incluido el teléfono. La cabecera
+  permanece visible al hacer scroll y entre pestañas.
 - **Resumen (dashboard)** — grid de smart-cards aportadas por cada
   módulo dueño vía el slot `patient.summary.cards`:
   - **Plan activo** *(treatment_plan)* — nombre, progreso, n/m
@@ -54,8 +56,9 @@ también deep-links — un click llega al detalle.
   En Clínica y Administración el sub-nav es un pill-bar con todos los
   modos visibles desde el primer momento (Diagnóstico · Planes ·
   Citas · Histórico / Presupuestos · Facturación · Cobros · Documentos).
-- **Mobile** — la cabecera se condensa, las cards se apilan a una
-  columna y aparece una barra inferior fija (Cita · Cobrar · Nota).
+- **Mobile** — el nombre se trunca sin ensanchar la página, las cards
+  se apilan a una columna y una barra inferior sólida muestra las tres
+  acciones (Cita · Cobrar · Nota) con un objetivo de 44px.
 
 ## Editar identidad
 
@@ -84,9 +87,12 @@ también deep-links — un click llega al detalle.
 
 ## Pestaña Pagos — "Pendiente de cobrar"
 
-La pestaña **Administración → Pagos** muestra el ledger del paciente
-(total pagado, deuda, saldo a cuenta) y, cuando hay deuda real, una
-tarjeta de **Pendiente de cobrar** al principio.
+La pestaña **Administración → Pagos** muestra el ledger en tres
+saldos con etiqueta (total pagado, deuda de la clínica, a cuenta) y,
+debajo, el crédito del paciente, el tratamiento realizado y el último
+pago en cualquier ancho. **Registrar pago** está en el encabezado del
+ledger. Cuando hay deuda real, la tarjeta **Pendiente de cobrar**
+sigue al principio.
 
 - La tarjeta lista las sesiones recién completadas que aún no están
   cubiertas por los pagos del paciente (FIFO).

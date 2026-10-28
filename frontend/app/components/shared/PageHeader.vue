@@ -2,9 +2,13 @@
 interface Props {
   title: string
   subtitle?: string
+  /** Dashboard greeting only. List pages stay at the smaller heading. */
+  size?: 'page' | 'hero'
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), {
+  size: 'page'
+})
 </script>
 
 <template>
@@ -16,7 +20,10 @@ defineProps<Props>()
     -->
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
       <div class="min-w-0">
-        <h1 class="text-h1 md:text-display text-[var(--color-nav)] dark:text-[var(--color-text)] text-pretty">
+        <h1
+          class="text-[var(--color-nav)] dark:text-[var(--color-text)] text-pretty"
+          :class="size === 'hero' ? 'text-display' : 'text-h1'"
+        >
           {{ title }}
         </h1>
         <p
@@ -28,7 +35,7 @@ defineProps<Props>()
       </div>
       <div
         v-if="$slots.actions"
-        class="flex items-center gap-2 shrink-0"
+        class="flex flex-wrap items-center gap-2"
       >
         <slot name="actions" />
       </div>

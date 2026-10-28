@@ -640,13 +640,14 @@ function goToCreditNoteFor() {
           <NuxtLink
             v-if="currentInvoice.patient"
             :to="`/patients/${currentInvoice.patient.id}`"
-            class="inline-block text-body text-primary-accent hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 hover:underline"
+            class="inline-block max-w-full break-words text-body text-primary-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
           >
             {{ currentInvoice.patient.first_name }} {{ currentInvoice.patient.last_name }}
           </NuxtLink>
         </template>
         <template #actions>
           <EntityActionBar
+            emphasize-first
             :primary="primaryActions"
             :overflow="overflowActions"
           />
@@ -703,7 +704,7 @@ function goToCreditNoteFor() {
               <!-- Billing data incomplete warning -->
               <div
                 v-if="hasBillingDataIncomplete"
-                class="col-span-2 flex items-center gap-2 px-3 py-2 alert-surface-warning rounded-token-md"
+                class="col-span-2 flex flex-wrap items-center gap-2 px-3 py-2 alert-surface-warning rounded-token-md"
               >
                 <UIcon
                   name="i-lucide-alert-triangle"
@@ -799,56 +800,87 @@ function goToCreditNoteFor() {
               </h3>
             </template>
 
-            <div class="divide-y divide-[var(--color-border-subtle)]">
-              <div
+            <ul class="divide-y divide-[var(--color-border-subtle)]">
+              <li
                 v-for="item in currentInvoice.items"
                 :key="item.id"
-                class="py-3 first:pt-0 last:pb-0"
+                class="py-3 first:pt-0 last:pb-0 min-w-0"
               >
-                <div class="flex justify-between items-start gap-4">
-                  <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="font-medium text-default">{{ item.description }}</span>
-                      <span
-                        v-if="item.tooth_number"
-                        class="inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--ui-bg-elevated)] text-caption font-medium text-default"
-                      >
-                        #{{ item.tooth_number }}
-                        <span
-                          v-if="item.surfaces?.length"
-                          class="ms-1 text-subtle font-normal"
-                        >
-                          {{ item.surfaces.join(', ') }}
-                        </span>
-                      </span>
-                    </div>
-                    <p
-                      v-if="item.internal_code"
-                      class="text-caption text-subtle mt-1"
+                <div class="min-w-0">
+                  <p class="font-medium text-default break-words">
+                    {{ item.description }}
+                  </p>
+                  <p
+                    v-if="item.tooth_number"
+                    class="mt-1 inline-flex max-w-full flex-wrap items-center gap-1 rounded-token-sm bg-surface-muted px-1.5 py-0.5 text-caption font-medium text-default"
+                  >
+                    <span>{{ t('invoice.tooth') }} {{ item.tooth_number }}</span>
+                    <span
+                      v-if="item.surfaces?.length"
+                      class="font-normal text-subtle"
                     >
-                      {{ item.internal_code }}
-                    </p>
-                  </div>
-                  <div class="text-end">
-                    <p class="text-caption text-subtle">
-                      {{ item.quantity }} x {{ formatCurrency(item.unit_price) }}
-                    </p>
-                    <p
-                      v-if="item.line_discount > 0"
-                      class="text-sm text-success-accent"
-                    >
-                      -{{ formatCurrency(item.line_discount) }}
-                    </p>
-                    <p class="font-semibold text-default">
-                      {{ formatCurrency(item.line_total) }}
-                    </p>
-                    <p class="text-xs text-subtle">
-                      {{ t('invoice.vat') }} {{ item.vat_rate }}%
-                    </p>
-                  </div>
+                      {{ item.surfaces.join(', ') }}
+                    </span>
+                  </p>
+                  <p
+                    v-if="item.internal_code"
+                    class="text-caption text-subtle mt-1 break-words"
+                  >
+                    {{ item.internal_code }}
+                  </p>
                 </div>
-              </div>
-            </div>
+                <dl class="mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-3 gap-y-2">
+                  <div class="min-w-0">
+                    <dt class="text-caption text-subtle">
+                      {{ t('invoice.itemQuantity') }}
+                    </dt>
+                    <dd class="tnum whitespace-nowrap text-default">
+                      {{ item.quantity }}
+                    </dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="text-caption text-subtle">
+                      {{ t('invoice.itemPrice') }}
+                    </dt>
+                    <dd class="tnum whitespace-nowrap text-default">
+                      {{ formatCurrency(item.unit_price) }}
+                    </dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="text-caption text-subtle">
+                      {{ t('invoice.discount') }}
+                    </dt>
+                    <dd
+                      class="tnum whitespace-nowrap"
+                      :class="item.line_discount > 0 ? 'text-success-accent' : 'text-subtle'"
+                    >
+                      <template v-if="item.line_discount > 0">
+                        -{{ formatCurrency(item.line_discount) }}
+                      </template>
+                      <template v-else>
+                        {{ formatCurrency(0) }}
+                      </template>
+                    </dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="text-caption text-subtle">
+                      {{ t('invoice.vat') }}
+                    </dt>
+                    <dd class="tnum whitespace-nowrap text-default">
+                      {{ item.vat_rate }}%
+                    </dd>
+                  </div>
+                  <div class="min-w-0 col-span-2 sm:col-span-1">
+                    <dt class="text-caption text-subtle">
+                      {{ t('invoice.total') }}
+                    </dt>
+                    <dd class="tnum whitespace-nowrap font-semibold text-default">
+                      {{ formatCurrency(item.line_total) }}
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+            </ul>
           </UCard>
 
           <!-- Payments card. The link rows live in billing's

@@ -48,12 +48,19 @@
   --color-primary-soft: #CCFBF1;
   --color-primary-soft-text: #0F766E;
 
-  /* Navigation shell */
+  /* Navigation shell. Indicator is lighter than brand teal: #0F766E on #16324F is about 2.3:1. */
   --color-nav: #16324F;
   --color-nav-text: #F3F7F8;
   --color-nav-muted: #C5D5E0;
-  --color-nav-active: #0F766E;
+  --color-nav-disabled: rgba(243, 247, 248, 0.38);
+  --color-nav-hover: rgba(243, 247, 248, 0.08);
+  --color-nav-border: rgba(243, 247, 248, 0.12);
+  --color-nav-active: rgba(45, 212, 191, 0.16);
   --color-nav-active-text: #F3F7F8;
+  --color-nav-indicator: #2DD4BF;
+
+  /* Sparse accent. Small marks only — never status, body text, or large fills. */
+  --color-accent: #D9A441;
 
   /* Spacing scale (4px base) */
   --space-1: 4px;
@@ -135,6 +142,11 @@
 
   /* Navigation stays navy; text tokens already set on :root and remain light. */
   --color-nav: #0E2438;
+  --color-nav-hover: rgba(243, 247, 248, 0.08);
+  --color-nav-border: rgba(243, 247, 248, 0.14);
+  --color-nav-active: rgba(94, 234, 212, 0.16);
+  --color-nav-indicator: #5EEAD4;
+  --color-accent: #E2B65A;
 
   /* Shadows disabled in dark — elevation via surface colour */
   --shadow-xs: none;
@@ -245,6 +257,43 @@ body {
   .rounded-token-lg { border-radius: var(--radius-lg); }
   .rounded-token-xl { border-radius: var(--radius-xl); }
   .rounded-token-pill { border-radius: var(--radius-pill); }
+
+  /* Shell navigation. Active state is a wash plus an inline-start rail, not a saturated fill. */
+  .shell-nav-link {
+    color: var(--color-nav-muted);
+    border-inline-start: 3px solid transparent;
+  }
+  .shell-nav-link:hover {
+    background-color: var(--color-nav-hover);
+    color: var(--color-nav-text);
+  }
+  .shell-nav-link:focus-visible {
+    outline: 2px solid var(--color-nav-text);
+    outline-offset: 2px;
+  }
+  .shell-nav-link[aria-current="page"] {
+    background-color: var(--color-nav-active);
+    color: var(--color-nav-active-text);
+    border-inline-start-color: var(--color-nav-indicator);
+  }
+  .shell-nav-link[aria-current="page"] .shell-nav-icon {
+    color: var(--color-nav-indicator);
+  }
+  .shell-nav-link[aria-disabled="true"] {
+    color: var(--color-nav-disabled);
+    pointer-events: none;
+  }
+  .shell-nav-section {
+    color: var(--color-nav-muted);
+  }
+  .shell-nav-section:hover {
+    background-color: var(--color-nav-hover);
+    color: var(--color-nav-text);
+  }
+  .shell-nav-section:focus-visible {
+    outline: 2px solid var(--color-nav-text);
+    outline-offset: 2px;
+  }
 
   /* Semantic alert surface anatomy (DESIGN §2.4) — soft bg + text */
   .alert-surface-danger {

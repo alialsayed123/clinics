@@ -381,7 +381,7 @@ class AppliedTreatmentMapper:
                 ctx,
                 source_id,
                 "applied_treatment.unmapped_tipo_odg",
-                f"IdTipoOdg={id_tipo_odg} sin equivalente clínico en DentalPin; "
+                f"IdTipoOdg={id_tipo_odg} sin equivalente clínico en el catálogo; "
                 f"se ha registrado como '{_FALLBACK_CLINICAL_TYPE}'.",
             )
 

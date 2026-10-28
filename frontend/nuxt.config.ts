@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
+import type { TransformPluginContext } from 'rollup'
 
 import { brand } from './app/config/brand'
 
@@ -151,9 +152,14 @@ export default defineNuxtConfig({
           if (!transform) return
           const original = typeof transform === 'function' ? transform : transform.handler
           if (typeof original !== 'function') return
-          const skipCompiledLocaleJson = function (this: unknown, code: string, id: string, ...args: unknown[]) {
+          const skipCompiledLocaleJson = function (
+            this: TransformPluginContext,
+            code: string,
+            id: string,
+            options?: { ssr?: boolean }
+          ) {
             if (id.split('?')[0]?.endsWith('.json')) return null
-            return original.call(this, code, id, ...args)
+            return original.call(this, code, id, options)
           }
           if (typeof transform === 'function') resource.transform = skipCompiledLocaleJson
           else transform.handler = skipCompiledLocaleJson

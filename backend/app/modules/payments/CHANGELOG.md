@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The patient ledger shows total paid, clinic receivable, and on-account as separate labeled figures, and keeps patient credit, treatment performed, and the last payment visible at every width. Record payment stays in the ledger heading. Amounts, signs, and collection rules are unchanged.
 - fix: `GET /payments/reports/refunds` was registered after `GET /payments/{payment_id}/refunds`, so the path segment `reports` was parsed as a payment id and the report answered 422.
 
 - fix(#779): aging-receivable buckets count days from the clinic's day, not the server's UTC day.

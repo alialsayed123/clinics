@@ -15,6 +15,9 @@ interface Props {
 withDefaults(defineProps<Props>(), {
   loading: false
 })
+
+const { locale } = useI18n()
+const backIcon = computed(() => (locale.value === 'ar' ? 'i-lucide-arrow-right' : 'i-lucide-arrow-left'))
 </script>
 
 <template>
@@ -23,10 +26,10 @@ withDefaults(defineProps<Props>(), {
       v-if="backTo"
       variant="ghost"
       color="neutral"
-      icon="i-lucide-arrow-left"
+      :icon="backIcon"
       size="sm"
       :to="backTo.to"
-      class="-ms-2 mb-3"
+      class="-ms-2 mb-3 min-h-11"
     >
       {{ backTo.label }}
     </UButton>
@@ -46,7 +49,7 @@ withDefaults(defineProps<Props>(), {
     >
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <h1 class="text-display text-default text-pretty">
+          <h1 class="text-h1 text-default break-words min-w-0">
             {{ title }}
           </h1>
           <span
@@ -70,7 +73,7 @@ withDefaults(defineProps<Props>(), {
 
       <div
         v-if="$slots.actions"
-        class="shrink-0"
+        class="min-w-0 w-full sm:w-auto"
       >
         <slot name="actions" />
       </div>

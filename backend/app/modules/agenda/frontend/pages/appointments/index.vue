@@ -622,7 +622,7 @@ watch(isMobile, async (mobile) => {
         <UButton
           v-if="!isMobile"
           color="primary"
-          variant="soft"
+          variant="solid"
           icon="i-lucide-plus"
           @click="openCreateModal"
         >

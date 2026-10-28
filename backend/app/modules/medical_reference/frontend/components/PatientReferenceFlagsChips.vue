@@ -65,15 +65,15 @@ function flagTitle(flag: PatientFlag): string {
   >
     <UBadge
       color="error"
-      size="xs"
+      size="sm"
       variant="subtle"
-      class="shrink-0"
+      class="max-w-full min-h-10"
     >
       <UIcon
         name="i-lucide-alert-triangle"
-        class="w-3 h-3 me-1 shrink-0"
+        class="w-3.5 h-3.5 me-1 shrink-0"
       />
-      {{ flagTitle(flag) }}
+      <span class="truncate">{{ flagTitle(flag) }}</span>
     </UBadge>
   </UTooltip>
 </template>

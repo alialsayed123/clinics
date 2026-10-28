@@ -272,7 +272,7 @@ function patientCity(p: Patient): string {
       <template #actions>
         <UButton
           color="primary"
-          variant="soft"
+          variant="solid"
           icon="i-lucide-plus"
           @click="isCreateModalOpen = true"
         >

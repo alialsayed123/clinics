@@ -35,11 +35,13 @@ last_verified_commit: edc08ff
 
 # Invoice detail
 
-View of one invoice. Header with legal data (issuer, receiver, tax
-ID, address), line items, totals, and a sidebar with linked
-payments, history, and fiscal submission state (verifactu). From
-here you issue, send to the patient, and — when appropriate — void
-or issue a credit note.
+View of one invoice. The header shows the number, patient, and
+status, with one solid primary action and the rest as quiet buttons
+or the overflow menu. Void stays in that menu and still asks for
+confirmation. Line items list the description, then quantity, unit
+price, discount, VAT, and line total with a label on every width.
+Totals stay in the summary card. From here you issue, send to the
+patient, and — when appropriate — void or issue a credit note.
 
 ## At a glance
 

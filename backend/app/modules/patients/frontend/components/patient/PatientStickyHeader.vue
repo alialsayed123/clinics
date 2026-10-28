@@ -6,10 +6,10 @@
  * and stays in view as the user scrolls into deep tabs. Two visual
  * lanes:
  *
- * - Identity lane (left): avatar · name + status · age · ID · contact
- *   actions (phone + email as icon buttons with tooltip).
- * - Signals lane (right): clinical alert chips from
- *   ``patient.header.alerts`` + Edit and Acciones buttons.
+ * - Identity row: back · avatar · name + status · age · ID · contact
+ *   actions (phone + email) · Edit and Acciones.
+ * - Alerts row: ``patient.header.alerts`` wraps on its own line at
+ *   every width, so critical chips stay visible on a phone.
  *
  * The legacy ``patient.summary.actions`` slot (recalls "Set recall",
  * etc.) is no longer rendered in the header. It overflowed the bar
@@ -35,7 +35,9 @@ const emit = defineEmits<{
   collect: []
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+const backIcon = computed(() => (locale.value === 'ar' ? 'i-lucide-arrow-right' : 'i-lucide-arrow-left'))
 
 const fullName = computed(() => `${props.patient.first_name} ${props.patient.last_name}`)
 
@@ -71,17 +73,17 @@ const isArchived = computed(() => props.patient.status === 'archived')
 
 const actionItems = computed(() => [
   {
-    label: t('patientDetail.actions.newAppointment', 'Nueva cita'),
+    label: t('patientDetail.actions.newAppointment'),
     icon: 'i-lucide-calendar-plus',
     onSelect: () => emit('newAppointment')
   },
   {
-    label: t('patientDetail.actions.collect', 'Cobrar'),
+    label: t('patientDetail.actions.collect'),
     icon: 'i-lucide-wallet',
     onSelect: () => emit('collect')
   },
   {
-    label: t('patientDetail.actions.newNote', 'Nueva nota'),
+    label: t('patientDetail.actions.newNote'),
     icon: 'i-lucide-edit',
     onSelect: () => emit('newNote')
   },
@@ -99,17 +101,17 @@ const actionItems = computed(() => [
 
 <template>
   <header
-    class="patient-sticky-header sticky top-0 z-30 -mx-4 sm:mx-0 bg-surface/90 backdrop-blur border-b border-default px-4 sm:px-3 py-2.5"
+    class="patient-sticky-header sticky top-0 z-30 -mx-4 sm:mx-0 bg-surface border-b border-default shadow-token-xs px-4 sm:px-3 py-2"
     :aria-label="t('patients.header.ariaLabel')"
   >
-    <div class="flex items-center gap-3 sm:gap-4">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
       <UButton
         variant="ghost"
         color="neutral"
         size="sm"
-        icon="i-lucide-arrow-left"
-        :aria-label="t('common.back', 'Volver')"
-        class="shrink-0"
+        :icon="backIcon"
+        :aria-label="t('common.back')"
+        class="shrink-0 min-h-11 min-w-11 justify-center"
         @click="emit('back')"
       />
 
@@ -167,14 +169,14 @@ const actionItems = computed(() => [
           </span>
           <span
             v-if="patient.national_id"
-            class="tnum text-subtle inline-flex items-center gap-1"
+            class="tnum text-subtle inline-flex items-center gap-1 min-w-0 max-w-full"
           >
             <span aria-hidden="true">·</span>
             <UIcon
               name="i-lucide-id-card"
               class="w-3.5 h-3.5"
             />
-            <span>{{ patient.national_id_type?.toUpperCase() }} {{ patient.national_id }}</span>
+            <span class="truncate">{{ patient.national_id_type?.toUpperCase() }} {{ patient.national_id }}</span>
           </span>
 
           <!-- Contact icons — click to call/mail. No full string in the bar. -->
@@ -184,8 +186,8 @@ const actionItems = computed(() => [
           >
             <a
               :href="`tel:${patient.phone}`"
-              class="inline-flex items-center justify-center w-7 h-7 rounded-token-sm text-primary-accent hover:bg-surface-muted transition-colors"
-              :aria-label="`${t('patients.phone', 'Phone')}: ${patient.phone}`"
+              class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-token-sm text-primary-accent hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-primary)]"
+              :aria-label="`${t('patients.phone')}: ${patient.phone}`"
             >
               <UIcon
                 name="i-lucide-phone"
@@ -199,8 +201,8 @@ const actionItems = computed(() => [
           >
             <a
               :href="`mailto:${patient.email}`"
-              class="inline-flex items-center justify-center w-7 h-7 rounded-token-sm text-primary-accent hover:bg-surface-muted transition-colors"
-              :aria-label="`${t('patients.email', 'Email')}: ${patient.email}`"
+              class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-token-sm text-primary-accent hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-primary)]"
+              :aria-label="`${t('patients.email')}: ${patient.email}`"
             >
               <UIcon
                 name="i-lucide-mail"
@@ -211,50 +213,38 @@ const actionItems = computed(() => [
         </div>
       </div>
 
-      <!-- Clinical alert chips (patients_clinical slot) — desktop only.
-           Slot is registered by a `.client.ts` plugin, so SSR sees an
-           empty slot and the client populates it. Wrap in <ClientOnly>
-           to keep both renderings aligned and avoid a hydration jump. -->
-      <ClientOnly>
-        <div class="hidden xl:flex items-center gap-1.5 max-w-sm flex-wrap justify-end">
-          <ModuleSlot
-            name="patient.header.alerts"
-            :ctx="{ patient }"
-          />
-        </div>
-      </ClientOnly>
-
-      <!-- Edit + Acciones — always visible -->
-      <UButton
-        variant="outline"
-        color="neutral"
-        size="sm"
-        icon="i-lucide-pencil"
-        :aria-label="t('patientDetail.editPatient', 'Editar paciente')"
-        class="shrink-0"
-        @click="emit('edit')"
-      >
-        <span class="hidden sm:inline">{{ t('patientDetail.edit', 'Editar') }}</span>
-      </UButton>
-
-      <UDropdownMenu :items="actionItems">
+      <div class="flex items-center gap-1.5 shrink-0">
         <UButton
-          color="primary"
+          variant="outline"
+          color="neutral"
           size="sm"
-          trailing-icon="i-lucide-chevron-down"
-          icon="i-lucide-plus"
-          class="shrink-0"
+          icon="i-lucide-pencil"
+          :aria-label="t('patientDetail.editPatient')"
+          class="shrink-0 min-h-11 min-w-11 justify-center"
+          @click="emit('edit')"
         >
-          <span class="hidden sm:inline">{{ t('patientDetail.actions.label', 'Acciones') }}</span>
+          <span class="hidden sm:inline">{{ t('patientDetail.edit') }}</span>
         </UButton>
-      </UDropdownMenu>
+
+        <UDropdownMenu :items="actionItems">
+          <UButton
+            color="primary"
+            size="sm"
+            trailing-icon="i-lucide-chevron-down"
+            icon="i-lucide-plus"
+            class="shrink-0 min-h-11"
+            :aria-label="t('patientDetail.actions.label')"
+          >
+            <span class="hidden sm:inline">{{ t('patientDetail.actions.label') }}</span>
+          </UButton>
+        </UDropdownMenu>
+      </div>
     </div>
 
-    <!-- Alerts row — visible below xl, fits chips on a separate line.
-         Hidden when the slot has no providers via :empty:hidden. Same
-         <ClientOnly> reasoning as the desktop slot above. -->
+    <!-- One alerts row at every width. The slot is filled by a client
+         plugin, so ClientOnly keeps SSR and the client on the same tree. -->
     <ClientOnly>
-      <div class="xl:hidden mt-2 empty:hidden flex flex-wrap items-center gap-1.5">
+      <div class="mt-1 empty:hidden flex flex-wrap items-center gap-1.5 min-w-0">
         <ModuleSlot
           name="patient.header.alerts"
           :ctx="{ patient }"

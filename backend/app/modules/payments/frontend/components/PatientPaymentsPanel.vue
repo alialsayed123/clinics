@@ -138,6 +138,13 @@ const ENTRY_ICON_CLASS: Record<PatientLedgerEntry['entry_type'], string> = {
   earned: 'text-subtle'
 }
 
+function balanceSurface(role?: SemanticRole): string {
+  if (role === 'success') return 'alert-surface-success'
+  if (role === 'warning') return 'alert-surface-warning'
+  if (role === 'info') return 'alert-surface-info'
+  return 'bg-surface-muted text-default'
+}
+
 function entryAmountClass(type: PatientLedgerEntry['entry_type']) {
   if (type === 'payment') return 'text-success-accent'
   if (type === 'refund') return 'text-danger-accent'
@@ -263,7 +270,7 @@ function handleRefunded() {
 </script>
 
 <template>
-  <div class="space-y-4 pb-20 lg:pb-0">
+  <div class="space-y-4">
     <!-- Pendiente de cobrar — surfaces completed-but-uncharged sessions
          so reception can collect when the patient leaves the box. -->
     <PendingChargesCard
@@ -281,66 +288,104 @@ function handleRefunded() {
       :description="banner.description"
     />
 
-    <!-- KPIs + sidebar -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2">
-        <EntityTotalsCard
-          v-if="!loadError"
-          :title="t('payments.patientPanel.title')"
-          :lines="totalLines"
-        />
-        <UCard v-else>
-          <div class="text-center py-6">
-            <UIcon
-              name="i-lucide-alert-triangle"
-              class="w-8 h-8 text-warning-accent mx-auto mb-2"
-            />
-            <p class="text-body mb-3">
-              {{ t('payments.patientPanel.timeline.loadError') }}
-            </p>
+    <UCard>
+      <template #header>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-h2 text-default min-w-0">
+            {{ t('payments.patientPanel.title') }}
+          </h2>
+          <div
+            v-if="canCollect"
+            class="ms-auto flex flex-wrap items-center justify-end gap-2"
+          >
             <UButton
-              size="sm"
-              variant="soft"
-              icon="i-lucide-refresh-cw"
-              @click="refresh"
+              color="primary"
+              icon="i-lucide-wallet"
+              class="min-h-11"
+              @click="openCobrar"
             >
-              {{ t('payments.patientPanel.timeline.retry') }}
+              {{ t('payments.patientPanel.cobrar') }}
             </UButton>
+            <ModuleSlot
+              name="payments.collect.actions"
+              :ctx="{ patient: ctx.patient }"
+            />
           </div>
-        </UCard>
+        </div>
+      </template>
+
+      <div
+        v-if="isLoading"
+        class="grid grid-cols-1 sm:grid-cols-3 gap-3"
+      >
+        <USkeleton
+          v-for="i in 3"
+          :key="i"
+          class="h-20 w-full"
+        />
       </div>
 
-      <UCard class="hidden lg:block">
-        <template #header>
-          <h3 class="text-h2 text-default">
-            {{ t('payments.patientPanel.sidebar.title') }}
-          </h3>
-        </template>
-        <dl class="space-y-2 text-body">
-          <div class="flex items-baseline justify-between gap-2">
-            <dt class="text-subtle">
+      <div
+        v-else-if="loadError"
+        class="text-center py-6"
+      >
+        <UIcon
+          name="i-lucide-alert-triangle"
+          class="w-8 h-8 text-warning-accent mx-auto mb-2"
+        />
+        <p class="text-body mb-3">
+          {{ t('payments.patientPanel.timeline.loadError') }}
+        </p>
+        <UButton
+          size="sm"
+          variant="soft"
+          icon="i-lucide-refresh-cw"
+          class="min-h-11"
+          @click="refresh"
+        >
+          {{ t('payments.patientPanel.timeline.retry') }}
+        </UButton>
+      </div>
+
+      <template v-else>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div
+            v-for="line in totalLines"
+            :key="line.key"
+            class="min-w-0 rounded-token-md px-3 py-3"
+            :class="balanceSurface(line.role)"
+          >
+            <div class="text-caption">
+              {{ line.label }}
+            </div>
+            <div class="mt-1 text-h2 font-semibold tabular-nums">
+              {{ formatCurrency(line.value) }}
+            </div>
+          </div>
+        </div>
+
+        <dl class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-default pt-4">
+          <div class="min-w-0">
+            <dt class="text-caption text-subtle">
               {{ t('payments.patientPanel.sidebar.credit') }}
             </dt>
-            <dd
-              class="tabular-nums font-medium"
-              :class="credit > 0 ? 'text-info-accent' : ''"
-            >
+            <dd class="mt-1 text-body font-medium tabular-nums">
               {{ formatCurrency(credit) }}
             </dd>
           </div>
-          <div class="flex items-baseline justify-between gap-2">
-            <dt class="text-subtle">
+          <div class="min-w-0">
+            <dt class="text-caption text-subtle">
               {{ t('payments.patientPanel.sidebar.totalEarned') }}
             </dt>
-            <dd class="tabular-nums">
+            <dd class="mt-1 text-body font-medium tabular-nums">
               {{ formatCurrency(totalEarned) }}
             </dd>
           </div>
-          <div class="flex items-baseline justify-between gap-2">
-            <dt class="text-subtle">
+          <div class="min-w-0">
+            <dt class="text-caption text-subtle">
               {{ t('payments.patientPanel.sidebar.lastPayment') }}
             </dt>
-            <dd class="tabular-nums text-caption text-muted">
+            <dd class="mt-1 text-body tabular-nums">
               <template v-if="lastPaymentDate">
                 {{ formatDate(lastPaymentDate) }}
               </template>
@@ -350,25 +395,8 @@ function handleRefunded() {
             </dd>
           </div>
         </dl>
-        <div
-          v-if="canCollect"
-          class="mt-4 pt-4 border-t border-default space-y-2"
-        >
-          <UButton
-            block
-            color="primary"
-            icon="i-lucide-wallet"
-            @click="openCobrar"
-          >
-            {{ t('payments.patientPanel.cobrar') }}
-          </UButton>
-          <ModuleSlot
-            name="payments.collect.actions"
-            :ctx="{ patient: ctx.patient }"
-          />
-        </div>
-      </UCard>
-    </div>
+      </template>
+    </UCard>
 
     <!-- Timeline -->
     <UCard>
@@ -403,6 +431,7 @@ function handleRefunded() {
         <UButton
           v-if="canCollect"
           icon="i-lucide-plus"
+          class="min-h-11"
           @click="openCobrar"
         >
           {{ t('payments.patientPanel.timeline.emptyCta') }}
@@ -429,7 +458,7 @@ function handleRefunded() {
                 <span class="font-medium text-default">
                   {{ t(`payments.patientPanel.timeline.types.${entry.entry_type}`) }}
                 </span>
-                <span class="text-caption text-subtle truncate">
+                <span class="text-caption text-subtle min-w-0 break-words">
                   {{ entryDescription(entry) }}
                 </span>
               </div>
@@ -470,7 +499,8 @@ function handleRefunded() {
                   variant="ghost"
                   color="neutral"
                   icon="i-lucide-more-vertical"
-                  size="xs"
+                  size="sm"
+                  class="min-h-11 min-w-11 justify-center"
                   :aria-label="t('common.actions')"
                 />
               </UDropdownMenu>
@@ -479,26 +509,6 @@ function handleRefunded() {
         </li>
       </ul>
     </UCard>
-
-    <!-- Mobile sticky CTA. Hidden on lg+ where the sidebar shows the button. -->
-    <div
-      v-if="canCollect"
-      class="lg:hidden fixed bottom-0 start-0 end-0 z-10 px-3 py-3 bg-default border-t border-default"
-    >
-      <UButton
-        block
-        color="primary"
-        icon="i-lucide-wallet"
-        size="lg"
-        @click="openCobrar"
-      >
-        {{ t('payments.patientPanel.cobrar') }}
-      </UButton>
-      <ModuleSlot
-        name="payments.collect.actions"
-        :ctx="{ patient: ctx.patient }"
-      />
-    </div>
 
     <PaymentCreateModal
       v-model:open="showCobrar"

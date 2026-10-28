@@ -17,11 +17,14 @@ export interface EntityAction {
 interface Props {
   primary?: EntityAction[]
   overflow?: EntityAction[]
+  /** First visible action stays solid. The rest render soft so they do not compete. */
+  emphasizeFirst?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   primary: () => [],
-  overflow: () => []
+  overflow: () => [],
+  emphasizeFirst: false
 })
 
 const { t } = useI18n()
@@ -63,16 +66,17 @@ const hasOverflow = computed(() => overflowItems.value.some(g => g.length > 0))
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-end gap-2">
+  <div class="flex flex-wrap items-center justify-start sm:justify-end gap-2">
     <UButton
-      v-for="action in visiblePrimary"
+      v-for="(action, index) in visiblePrimary"
       :key="action.key"
-      :color="action.color ?? 'primary'"
-      :variant="action.variant ?? 'solid'"
+      :color="emphasizeFirst && index !== 0 ? 'neutral' : (action.color ?? 'primary')"
+      :variant="emphasizeFirst ? (index === 0 ? 'solid' : 'soft') : (action.variant ?? 'solid')"
       :icon="action.icon"
       :loading="action.loading"
       :disabled="action.disabled"
       size="sm"
+      class="min-h-11"
       @click="action.onClick"
     >
       {{ action.label }}
@@ -87,6 +91,7 @@ const hasOverflow = computed(() => overflowItems.value.some(g => g.length > 0))
         color="neutral"
         icon="i-lucide-more-horizontal"
         size="sm"
+        class="min-h-11 min-w-11 justify-center"
         :aria-label="t('shared.moreActions')"
       />
     </UDropdownMenu>

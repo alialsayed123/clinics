@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Header alert chips use a larger badge and truncate long titles so they wrap inside the patient header instead of widening it.
 - fix(#740): clearing an optional input and saving answered 422, because a
   cleared input sends `""` (Nuxt UI's `UInput` keeps `""` even for
   `type="number"`). Affected: the medical history's pregnancy week, INR

@@ -23,7 +23,7 @@ class CopilotModule(BaseModule):
     manifest = {
         "name": "copilot",
         "version": "0.1.0",
-        "summary": "Conversational AI agent over DentalPin, scoped to the caller's permissions.",
+        "summary": "Conversational AI agent scoped to the caller's permissions.",
         "author": "DentalPin Core Team",
         "license": "BSL-1.1",
         "category": "official",

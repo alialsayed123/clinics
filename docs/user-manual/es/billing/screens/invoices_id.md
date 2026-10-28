@@ -41,11 +41,13 @@ last_verified_commit: edc08ff
 
 # Detalle de factura
 
-Vista de una factura concreta. Cabecera con datos legales (emisor,
-receptor, NIF, dirección), líneas, totales y panel lateral con
-cobros enlazados, historial y estado de envío fiscal (verifactu).
-Desde aquí se emite, se manda al paciente y, si procede, se anula o
-se emite un abono.
+Vista de una factura concreta. La cabecera muestra el número, el
+paciente y el estado, con una acción principal sólida y el resto en
+botones suaves o en el menú. Anular sigue en ese menú y conserva la
+confirmación. Cada línea muestra la descripción y, con etiqueta, la
+cantidad, el precio, el descuento, el IVA y el total. Los totales
+del documento siguen en la tarjeta de resumen. Desde aquí se emite,
+se manda al paciente y, si procede, se anula o se emite un abono.
 
 ## De un vistazo
 

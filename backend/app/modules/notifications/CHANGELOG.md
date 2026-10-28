@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- When a clinic row is missing, notification context uses the temporary product name instead of the upstream product name.
 - SMTP and email connection tests, and the push notification fallback title, use the temporary product identity instead of the upstream product name.
 
 - fix(#683): a patient's per-type opt-out now holds under `force_send`.

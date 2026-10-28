@@ -4,6 +4,8 @@ interface Props {
   totalPages: number
   total?: number
   pageSize?: number
+  /** Drop the extra divider when a parent list already draws one. */
+  embedded?: boolean
 }
 
 const props = defineProps<Props>()
@@ -12,7 +14,10 @@ const emit = defineEmits<{
   'update:page': [value: number]
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const isRtl = computed(() => locale.value === 'ar')
+const prevIcon = computed(() => (isRtl.value ? 'i-lucide-chevron-right' : 'i-lucide-chevron-left'))
+const nextIcon = computed(() => (isRtl.value ? 'i-lucide-chevron-left' : 'i-lucide-chevron-right'))
 
 const canPrev = computed(() => props.page > 1)
 const canNext = computed(() => props.page < props.totalPages)
@@ -28,7 +33,8 @@ function next() {
 <template>
   <div
     v-if="totalPages > 1"
-    class="flex items-center justify-between pt-4 mt-4 border-t border-subtle"
+    class="flex flex-wrap items-center justify-between gap-2"
+    :class="embedded ? '' : 'pt-4 mt-4 border-t border-subtle'"
   >
     <span class="text-caption text-subtle tnum">
       {{ t('common.page', { current: page, total: totalPages }) }}
@@ -39,7 +45,7 @@ function next() {
         color="neutral"
         size="sm"
         :disabled="!canPrev"
-        icon="i-lucide-chevron-left"
+        :icon="prevIcon"
         :aria-label="t('common.previous')"
         @click="prev"
       >
@@ -50,7 +56,7 @@ function next() {
         color="neutral"
         size="sm"
         :disabled="!canNext"
-        trailing-icon="i-lucide-chevron-right"
+        :trailing-icon="nextIcon"
         :aria-label="t('common.next')"
         @click="next"
       >

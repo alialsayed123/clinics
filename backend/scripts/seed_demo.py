@@ -704,7 +704,7 @@ async def seed_india_gst(db: AsyncSession) -> dict:
 def parse_args():
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(
-        description="Seed DentalPin with demo data",
+        description="Seed the clinic database with demo data",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -761,7 +761,7 @@ async def main(lang: str = "en", country: str = "generic") -> None:
         lang_name += " (India GST demo)"
 
     print("\n" + "=" * 60)
-    print(f"DentalPin Demo Data Seeder ({lang_name})")
+    print(f"Demo data seeder ({lang_name})")
     print("=" * 60 + "\n")
 
     async with async_session_maker() as db:

@@ -19,6 +19,7 @@ const label = computed(() =>
     color="neutral"
     size="sm"
     :icon="icon"
+    class="min-h-10 min-w-10 justify-center"
     :aria-label="label"
     :title="label"
     @click="toggle"

@@ -17,8 +17,6 @@ interface Ctx {
 
 const props = defineProps<{ ctx: Ctx }>()
 
-const { t } = useI18n()
-
 const patientId = computed(() => props.ctx.patient.id)
 const { alerts, getAlertIcon, getSeverityColor } = usePatientAlerts(patientId)
 
@@ -38,30 +36,29 @@ const importantAlerts = computed<PatientAlert[]>(() =>
     >
       <UBadge
         :color="getSeverityColor(alert.severity)"
-        size="xs"
+        size="sm"
         variant="subtle"
-        class="shrink-0"
+        class="max-w-full min-h-10"
       >
         <UIcon
           :name="getAlertIcon(alert.type)"
-          class="w-3 h-3 me-1 shrink-0"
+          class="w-3.5 h-3.5 me-1 shrink-0"
         />
-        {{ alert.title }}
+        <span class="truncate">{{ alert.title }}</span>
       </UBadge>
     </UTooltip>
     <UBadge
       v-else
       :color="getSeverityColor(alert.severity)"
-      size="xs"
+      size="sm"
       variant="subtle"
-      class="shrink-0"
-      :aria-label="t('patients.alerts.label')"
+      class="max-w-full min-h-10"
     >
       <UIcon
         :name="getAlertIcon(alert.type)"
-        class="w-3 h-3 me-1 shrink-0"
+        class="w-3.5 h-3.5 me-1 shrink-0"
       />
-      {{ alert.title }}
+      <span class="truncate">{{ alert.title }}</span>
     </UBadge>
   </template>
 </template>

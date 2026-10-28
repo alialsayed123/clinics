@@ -102,7 +102,7 @@ function onReset() {
     <!-- Search (always left) -->
     <div
       v-if="$slots.search"
-      class="shrink-0 w-full max-w-xs"
+      class="min-w-0 flex-1 max-w-md"
     >
       <slot name="search" />
     </div>

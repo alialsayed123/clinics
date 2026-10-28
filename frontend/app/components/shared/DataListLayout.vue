@@ -111,12 +111,13 @@ function onPage(value: number) {
       <!-- Footer: count + pagination -->
       <div
         v-if="!loading && !empty"
-        class="flex items-center justify-between pt-3 mt-3 border-t border-subtle text-caption text-subtle tnum"
+        class="flex flex-wrap items-center justify-between gap-3 pt-3 mt-3 border-t border-subtle text-caption text-subtle tnum"
       >
         <span>
           {{ t('lists.resultCount', { shown: Math.min(page * pageSize, total), total }) }}
         </span>
         <PaginationBar
+          embedded
           :page="page"
           :total-pages="totalPages"
           :total="total"

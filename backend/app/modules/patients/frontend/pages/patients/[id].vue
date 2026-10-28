@@ -20,7 +20,8 @@ import { errorMessage } from '~~/app/utils/error'
 import { PERMISSIONS } from '~~/app/config/permissions'
 import { parseDateOnly } from '~~/app/utils/wallClock'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const backIcon = computed(() => (locale.value === 'ar' ? 'i-lucide-arrow-right' : 'i-lucide-arrow-left'))
 const route = useRoute()
 const router = useRouter()
 const api = useApi()
@@ -289,7 +290,7 @@ function collect() {
       <!-- Return to invoice banner -->
       <div
         v-if="returnTo"
-        class="alert-surface-info rounded-token-md px-3 py-2 flex items-center justify-between gap-3"
+        class="alert-surface-info rounded-token-md px-3 py-2 flex flex-wrap items-center justify-between gap-3"
         role="status"
       >
         <span class="text-body">
@@ -299,7 +300,8 @@ function collect() {
           variant="soft"
           color="primary"
           size="sm"
-          icon="i-lucide-arrow-left"
+          :icon="backIcon"
+          class="min-h-11"
           :to="returnTo"
         >
           {{ t('patients.returnToInvoice') }}
@@ -342,7 +344,7 @@ function collect() {
                   <div
                     class="md:col-span-2 xl:col-span-3 rounded-token-md border border-dashed border-default px-4 py-8 text-center text-muted"
                   >
-                    {{ t('patientDetail.noSummaryCards', 'No hay módulos registrados en el resumen.') }}
+                    {{ t('patientDetail.noSummaryCards') }}
                   </div>
                 </div>
                 <div
