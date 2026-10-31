@@ -119,9 +119,7 @@ watch(() => formState.password, () => {
           {{ t('app.tagline') }}
         </p>
       </div>
-      <p class="text-caption text-[var(--color-nav-muted)] text-pretty">
-        {{ attribution }}
-      </p>
+    
     </section>
 
     <section class="bg-surface px-6 py-8 sm:px-10 flex flex-col justify-center">
