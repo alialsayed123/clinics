@@ -119,7 +119,7 @@ watch(() => formState.password, () => {
           {{ t('app.tagline') }}
         </p>
       </div>
-    
+
     </section>
 
     <section class="bg-surface px-6 py-8 sm:px-10 flex flex-col justify-center">
@@ -188,7 +188,7 @@ watch(() => formState.password, () => {
         </UButton>
       </form>
 
-      <DemoCredentialsHint />
+      <!-- <DemoCredentialsHint /> -->
     </section>
   </div>
 </template>
