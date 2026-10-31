@@ -123,17 +123,6 @@ export default defineNuxtPlugin(() => {
     searchKeywords: ['perfil', 'profile', 'cuenta', 'account'],
     order: 10
   })
-  registerSettingsPage({
-    path: 'language',
-    category: 'account',
-    labelKey: 'settings.language',
-    descriptionKey: 'settings.languageDescription',
-    icon: 'i-lucide-languages',
-    component: () => import('~/components/settings/pages/LanguagePage.vue'),
-    searchKeywords: ['idioma', 'language', 'locale', 'lang'],
-    order: 20
-  })
-
   // ---- Onboarding rules ---------------------------------------------
   // The dashboard card itself is registered by `onboarding.slots.client.ts`
   // (slot entries hold components — client only). Rules read state lazily

@@ -213,21 +213,15 @@ export default defineNuxtConfig({
       { code: 'it', name: 'Italiano', file: 'it.json' },
       { code: 'ar', name: 'العربية', file: 'ar.json', dir: 'rtl' }
     ],
-    defaultLocale: 'en',
+    defaultLocale: 'ar',
     lazy: true,
     langDir: 'locales',
     strategy: 'no_prefix',
-    // Persist the chosen locale in a cookie the server can read, so SSR
-    // renders in the user's language. Locale-dependent DOM *attributes*
-    // (placeholder, title, aria-label) are not patched during hydration,
-    // so an English server render used to survive until the next
-    // client-side navigation (#235, #202). First visit without the
-    // cookie falls back to Accept-Language, then to `en`.
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'dentalpin_locale',
-      fallbackLocale: 'en'
-    }
+    // Arabic is the only user-facing locale. Other locale files stay
+    // registered so existing keys and parity checks keep working, but
+    // the browser language, the dentalpin_locale cookie, and URL
+    // detection must not switch the interface away from Arabic.
+    detectBrowserLanguage: false
   },
 
   // Pre-bundle every `i-lucide-*` icon referenced in source into the client

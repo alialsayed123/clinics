@@ -5,17 +5,21 @@ export function useLocale() {
   const { locale, setLocale, locales } = useI18n()
 
   const availableLocales = computed(() =>
-    (locales.value as Array<{ code: CodeLang, name: string }>).map(l => ({
-      code: l.code,
-      name: l.name
-    }))
+    (locales.value as Array<{ code: CodeLang, name: string }>)
+      .filter(l => l.code === 'ar')
+      .map(l => ({
+        code: l.code,
+        name: l.name
+      }))
   )
 
-  async function changeLocale(code: CodeLang): Promise<void> {
+  async function changeLocale(_code: CodeLang): Promise<void> {
     if (import.meta.client) {
-      localStorage.setItem(STORAGE_KEYS.LOCALE, code)
+      localStorage.setItem(STORAGE_KEYS.LOCALE, 'ar')
     }
-    await setLocale(code)
+    if (locale.value !== 'ar') {
+      await setLocale('ar')
+    }
   }
 
   return {

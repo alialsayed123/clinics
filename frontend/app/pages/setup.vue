@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { CodeLang } from '~/types'
 import {
   browserTimezone,
   countryOptions as buildCountryOptions,
@@ -31,21 +30,15 @@ const attribution = computed(() => brandAttribution(locale.value))
 const api = useApi()
 const auth = useAuth()
 const toast = useToast()
-const { currentLocale, availableLocales, changeLocale } = useLocale()
+const { currentLocale } = useLocale()
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-// Languages the backend accepts as clinic communication language
-// (mirrors the `language` pattern on SystemSetup).
-const COMM_LANGUAGES = ['es', 'en', 'fr', 'pt', 'pt-BR', 'ta', 'te', 'hi', 'de', 'hu', 'pl', 'it', 'ar']
 
 const step = ref<1 | 2>(1)
 const isLoading = ref(false)
 const errorMessage = ref('')
 const showAdvanced = ref(false)
 const showAddress = ref(false)
-// Set once the admin touches the language selector — from then on the
-// country preset never overrides their explicit choice.
-const languageTouched = ref(false)
 
 const form = reactive({
   firstName: '',
@@ -74,15 +67,11 @@ const fallbackPreset = ref<CountryPreset | null>(null)
 const preset = computed<CountryPreset | null>(() =>
   presets.value[form.country] ?? fallbackPreset.value
 )
-const isKnownCountry = computed(() => !!presets.value[form.country])
 const isSpain = computed(() => form.country === 'ES')
 
 const countryOptions = computed(() => buildCountryOptions(currentLocale.value))
 const currencyOptions = computed(() => buildCurrencyOptions(currentLocale.value))
 const timezoneOptions = buildTimezoneOptions()
-const localeOptions = computed(() =>
-  availableLocales.value.map(l => ({ label: l.name, value: l.code }))
-)
 
 const taxIdLabel = computed(() =>
   preset.value?.tax_id_pattern ? preset.value.tax_id_label : t('setup.taxIdGeneric')
@@ -121,19 +110,6 @@ function applyCountry(code: string) {
   form.timezone = (code === guessBrowserCountry() && browserTz) || p?.timezone || browserTz || 'UTC'
   form.currency = p?.currency || 'EUR'
   showAdvanced.value = !presets.value[code]
-  // Follow the preset's language until the admin picks one explicitly —
-  // a browser defaulting to en-US shouldn't leave a Spanish clinic in
-  // English after selecting España.
-  const lang = presets.value[code]?.language
-  if (!languageTouched.value && lang && lang !== currentLocale.value
-    && availableLocales.value.some(l => l.code === lang)) {
-    changeLocale(lang as CodeLang)
-  }
-}
-
-function pickLocale(code: CodeLang) {
-  languageTouched.value = true
-  changeLocale(code)
 }
 
 // ---- Validation ------------------------------------------------------
@@ -203,13 +179,7 @@ async function onSubmit() {
       country: form.country,
       timezone: form.timezone,
       currency: form.currency,
-      // Patient-facing language: the country's when we know it, else the
-      // language the admin picked for the UI — clamped to the languages
-      // the backend can send communications in (all 9 UI locales since
-      // the de/hu/pl/it email templates landed, including the pt-BR overlay).
-      language: isKnownCountry.value
-        ? preset.value?.language
-        : (COMM_LANGUAGES.includes(currentLocale.value) ? currentLocale.value : 'en')
+      language: 'ar'
       // errorToast off: the catch renders errorMessage inline
       // (409/422 have dedicated copy).
     }, { skipAuth: true, errorToast: false })
@@ -252,17 +222,6 @@ async function onSubmit() {
           </p>
         </div>
       </div>
-      <USelect
-        :model-value="currentLocale"
-        :items="localeOptions"
-        value-key="value"
-        label-key="label"
-        icon="i-lucide-languages"
-        size="sm"
-        :aria-label="t('settings.language')"
-        class="w-32 shrink-0"
-        @update:model-value="pickLocale($event as CodeLang)"
-      />
     </div>
 
     <UCard>

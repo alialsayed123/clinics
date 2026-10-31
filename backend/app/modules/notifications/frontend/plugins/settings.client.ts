@@ -7,8 +7,7 @@
  * module, keeping ``manifest.depends`` clean.
  */
 import {
-  registerGettingStartedRule,
-  registerSettingsPage
+  registerGettingStartedRule
 } from '~~/app/composables/useSettingsRegistry'
 import { PERMISSIONS } from '~~/app/config/permissions'
 
@@ -18,25 +17,6 @@ const useSmtpOnboardingState = () =>
   useState<SmtpOnboardingState>('notifications:onboarding-smtp', () => ({ loaded: false, configured: true }))
 
 export default defineNuxtPlugin(() => {
-  registerSettingsPage({
-    path: 'language',
-    category: 'communications',
-    labelKey: 'notifications.communications.language.cardTitle',
-    descriptionKey: 'notifications.communications.language.cardDescription',
-    icon: 'i-lucide-languages',
-    permission: PERMISSIONS.admin.clinicWrite,
-    component: () => import('../components/settings/ClinicLanguagePage.vue'),
-    searchKeywords: [
-      'idioma',
-      'language',
-      'comunicaciones',
-      'communications',
-      'patient',
-      'paciente'
-    ],
-    order: 10
-  })
-
   // Getting-started (optional): without an email sender the clinic can't
   // send confirmations / budgets. Global env SMTP counts as configured
   // only through the clinic-level override, so this stays advisory.

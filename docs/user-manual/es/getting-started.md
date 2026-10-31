@@ -18,7 +18,7 @@ Pulsa **Crear mi clínica**. Dental Clinic crea por ti:
 
 Todo se puede cambiar después en *Configuración*.
 
-> Usa el selector de idioma de la cabecera del asistente para cambiar el idioma de la interfaz en cualquier momento. Mientras no lo toques, el asistente sigue el idioma del país que elijas — al seleccionar España cambia solo a español.
+La interfaz permanece en árabe. El asistente no ofrece un selector de idioma, y elegir un país no cambia el idioma de la interfaz. El idioma de comunicación de una clínica nueva es el árabe.
 
 ## 2. La tarjeta "Puesta en marcha"
 

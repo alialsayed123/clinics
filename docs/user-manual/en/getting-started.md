@@ -18,7 +18,7 @@ Press **Create my clinic**. Dental Clinic creates for you:
 
 Everything can be changed later under *Settings*.
 
-> Use the language selector at the top of the wizard to switch the interface language at any time. Until you touch it, the wizard follows the language of the country you pick — selecting Spain switches to Spanish automatically.
+The interface stays in Arabic. The wizard does not offer a language selector, and choosing a country does not change the interface language. A new clinic's communication language is Arabic.
 
 ## 2. The "Getting started" card
 

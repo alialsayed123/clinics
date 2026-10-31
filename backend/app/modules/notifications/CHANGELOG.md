@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The communications language setting is no longer offered in the settings navigation. The interface stays Arabic, and the clinic language page can only store Arabic.
 - When a clinic row is missing, notification context uses the temporary product name instead of the upstream product name.
 - SMTP and email connection tests, and the push notification fallback title, use the temporary product identity instead of the upstream product name.
 

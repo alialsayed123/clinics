@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { brandAttribution } from '~/config/brand'
-
 definePageMeta({
   layout: 'guest'
 })
 
-const { t, locale } = useI18n()
-const attribution = computed(() => brandAttribution(locale.value))
+const { t } = useI18n()
 const auth = useAuth()
 const toast = useToast()
 
@@ -119,7 +116,6 @@ watch(() => formState.password, () => {
           {{ t('app.tagline') }}
         </p>
       </div>
-
     </section>
 
     <section class="bg-surface px-6 py-8 sm:px-10 flex flex-col justify-center">
@@ -151,6 +147,7 @@ watch(() => formState.password, () => {
           <UInput
             v-model="formState.email"
             type="email"
+            dir="ltr"
             class="w-full"
             :placeholder="t('auth.email')"
             icon="i-lucide-mail"
@@ -167,6 +164,7 @@ watch(() => formState.password, () => {
           <UInput
             v-model="formState.password"
             type="password"
+            dir="ltr"
             class="w-full"
             :placeholder="t('auth.password')"
             icon="i-lucide-lock"
@@ -187,8 +185,6 @@ watch(() => formState.password, () => {
           {{ t('auth.loginButton') }}
         </UButton>
       </form>
-
-      <!-- <DemoCredentialsHint /> -->
     </section>
   </div>
 </template>

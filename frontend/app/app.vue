@@ -8,7 +8,7 @@ const { t, locale } = useI18n()
 // @nuxt/ui does not ship Tamil or Telugu locales yet; fall back to English for
 // built-in UI labels while vue-i18n still serves the app's ta/te messages.
 const nuxtUILocales: Record<string, typeof en> = { en, fr, es, pt, 'pt-BR': pt_br, de, hu, pl, it, ar, 'ta': en, 'te': en, 'hi': en }
-const nuxtUILocale = computed(() => nuxtUILocales[locale.value] || en)
+const nuxtUILocale = computed(() => nuxtUILocales[locale.value] || ar)
 
 // Direction comes from the Nuxt UI locale entry (ar has dir: 'rtl').
 const htmlDir = computed(() => nuxtUILocale.value.dir ?? 'ltr')
