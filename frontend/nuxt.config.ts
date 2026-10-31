@@ -1,51 +1,19 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { readFileSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 import type { TransformPluginContext } from 'rollup'
 
 import { brand } from './app/config/brand'
+import { loadResolvedLayers } from './scripts/resolve-layers.mjs'
 
-/**
- * Load Nuxt Layer paths from `modules.json`.
- *
- * The backend writes this file whenever a module with a declared
- * `manifest.frontend.layer_path` is installed. When absent (fresh
- * checkout, no community modules yet), returns an empty array.
- */
-function loadModuleLayers(): {
-  layers: string[]
-  names: string[]
-  routes: Record<string, string>
-} {
-  const path = resolve(__dirname, 'modules.json')
-  try {
-    const raw = readFileSync(path, 'utf-8')
-    const payload = JSON.parse(raw) as {
-      layers?: string[]
-      modules?: { name: string, routes?: string[] }[]
-    }
-    const modules = Array.isArray(payload.modules) ? payload.modules : []
-    // Route pattern → owning module (issue #326): the module-gate route
-    // middleware 404s pages of baked-but-uninstalled modules.
-    const routes: Record<string, string> = {}
-    for (const m of modules) {
-      for (const r of m.routes ?? []) routes[r] = m.name
-    }
-    return {
-      layers: Array.isArray(payload.layers) ? payload.layers : [],
-      names: modules.map(m => m.name),
-      routes
-    }
-  } catch (err: unknown) {
-    const code = (err as { code?: string }).code
-    if (code !== 'ENOENT') {
-      console.warn('[nuxt.config] modules.json is malformed, using empty layers:', err)
-    }
-    return { layers: [], names: [], routes: {} }
-  }
-}
-
-const { layers: moduleLayers, names: moduleLayerNames, routes: moduleRoutes } = loadModuleLayers()
+// `modules.json` keeps Docker paths (`/module_layers/...`). resolve-layers
+// leaves those in place when the mount exists, and otherwise points Nuxt at
+// `../backend/app/modules/<name>/frontend`. A missing listed layer throws
+// instead of letting Nuxt skip it.
+const {
+  layers: moduleLayers,
+  names: moduleLayerNames,
+  routes: moduleRoutes
+} = loadResolvedLayers(resolve(__dirname))
 const modulesJsonPath = resolve(__dirname, 'modules.json')
 // Layers referenced by a path inside this directory (`./module_layers/...`,
 // the symlink CI and ESLint use). Nuxt only auto-includes layers that live
